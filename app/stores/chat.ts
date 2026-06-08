@@ -41,57 +41,99 @@ export const useChatStore = defineStore('chat', () => {
   const errorList = ref<string | null>(null)
   const errorChat = ref<string | null>(null)
 
+  // Pagination & Prefetch States
+  const currentPage = ref(1)
+  const limit = ref(10)
+  const hasMore = ref(true)
+  const prefetchedChats = ref<Chat[]>([])
+  const isPrefetching = ref(false)
+
   const unreadCount = computed(() => {
     return chats.value.reduce((total, chat) => total + (chat.unseenMsgs || 0), 0)
   })
 
+  async function fetchPage(pageNumber: number, pageSize: number): Promise<Chat[]> {
+    const response = await api.get('/waba/chat-center', {
+      params: { page: pageNumber, limit: pageSize }
+    })
+    const data = response.data
+    const rawMessages = data.messages?.data || []
+    
+    // Map raw messages to chats
+    const groupedChats: Record<string, any> = {}
+    rawMessages.forEach((msg: any) => {
+      const key = `${msg.waba}:${msg.phone}`
+      if (!groupedChats[key] || new Date(msg.createdAt) > new Date(groupedChats[key].createdAt)) {
+        groupedChats[key] = msg
+      }
+    })
+
+    return Object.values(groupedChats).map((msg: any) => {
+      const lastMsg: ChatMessage = {
+        id: msg._id || msg.id,
+        message: msg.message,
+        time: msg.createdAt,
+        senderId: msg.type === 'OUTGOING' ? msg.waba : msg.phone,
+        type: msg.messageType || 'text',
+        isSent: msg.type === 'OUTGOING',
+        isSeen: msg.messageStatus === 'read',
+        status: msg.messageStatus === 'read' ? 'read' : 'sent',
+        attachment: msg.attachment
+      }
+      return {
+        id: `${msg.waba}:${msg.phone}`,
+        fullName: msg.customerName || msg.phone,
+        avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(msg.customerName || msg.phone)}&background=6366f1&color=fff&size=80&bold=true`,
+        status: 'online',
+        wabaId: msg.waba,
+        wabaPhone: msg.wabaPhone,
+        phone: msg.phone,
+        unseenMsgs: msg.unreadCount || 0,
+        messages: [],
+        lastMessage: lastMsg,
+        customerName: msg.customerName,
+        chatStatus: msg.status || 'open',
+        tags: msg.tags || []
+      }
+    })
+  }
+
+  async function prefetchNextPage() {
+    if (!hasMore.value || isPrefetching.value) return
+    isPrefetching.value = true
+    const nextPage = currentPage.value + 1
+    try {
+      const nextChats = await fetchPage(nextPage, limit.value)
+      const existingIds = new Set(chats.value.map(c => c.id))
+      const uniqueNextChats = nextChats.filter(c => !existingIds.has(c.id))
+      
+      prefetchedChats.value = uniqueNextChats
+      if (nextChats.length < limit.value) {
+        hasMore.value = false
+      }
+    } catch (err) {
+      console.warn('Failed to prefetch next page of chats:', err)
+      hasMore.value = false
+    } finally {
+      isPrefetching.value = false
+    }
+  }
+
   async function fetchChats() {
     isListLoading.value = true
     errorList.value = null
+    currentPage.value = 1
+    hasMore.value = true
+    prefetchedChats.value = []
     try {
-      const response = await api.get('/waba/chat-center', {
-        params: { page: 1, limit: 50 }
-      })
-      const data = response.data
-      const rawMessages = data.messages?.data || []
+      const firstPageChats = await fetchPage(1, limit.value)
+      chats.value = firstPageChats
       
-      // Map raw messages to chats
-      const groupedChats: Record<string, any> = {}
-      rawMessages.forEach((msg: any) => {
-        const key = `${msg.waba}:${msg.phone}`
-        if (!groupedChats[key] || new Date(msg.createdAt) > new Date(groupedChats[key].createdAt)) {
-          groupedChats[key] = msg
-        }
-      })
-
-      chats.value = Object.values(groupedChats).map((msg: any) => {
-        const lastMsg: ChatMessage = {
-          id: msg._id || msg.id,
-          message: msg.message,
-          time: msg.createdAt,
-          senderId: msg.type === 'OUTGOING' ? msg.waba : msg.phone,
-          type: msg.messageType || 'text',
-          isSent: msg.type === 'OUTGOING',
-          isSeen: msg.messageStatus === 'read',
-          status: msg.messageStatus === 'read' ? 'read' : 'sent',
-          attachment: msg.attachment
-        }
-        return {
-          id: `${msg.waba}:${msg.phone}`,
-          fullName: msg.customerName || msg.phone,
-          avatar: `https://ui-avatars.com/api/?name=${encodeURIComponent(msg.customerName || msg.phone)}&background=6366f1&color=fff&size=80&bold=true`,
-          status: 'online',
-          wabaId: msg.waba,
-          wabaPhone: msg.wabaPhone,
-          phone: msg.phone,
-          unseenMsgs: msg.unreadCount || 0,
-          messages: [],
-          lastMessage: lastMsg,
-          customerName: msg.customerName,
-          chatStatus: msg.status || 'open',
-          tags: msg.tags || []
-        }
-      })
+      if (firstPageChats.length < limit.value) {
+        hasMore.value = false
+      } else {
+        prefetchNextPage()
+      }
     } catch (err) {
       errorList.value = 'Failed to load conversations.'
       console.warn('Could not fetch chats, loading fallback conversations.', err)
@@ -145,8 +187,41 @@ export const useChatStore = defineStore('chat', () => {
           tags: ['Sales']
         }
       ]
+      hasMore.value = false
     } finally {
       isListLoading.value = false
+    }
+  }
+
+  async function loadMoreChats() {
+    if (isListLoading.value || (isPrefetching.value && prefetchedChats.value.length === 0)) return
+    
+    if (prefetchedChats.value.length > 0) {
+      chats.value.push(...prefetchedChats.value)
+      currentPage.value++
+      prefetchedChats.value = []
+      prefetchNextPage()
+    } else if (hasMore.value) {
+      isPrefetching.value = true
+      const nextPage = currentPage.value + 1
+      try {
+        const nextChats = await fetchPage(nextPage, limit.value)
+        const existingIds = new Set(chats.value.map(c => c.id))
+        const uniqueNextChats = nextChats.filter(c => !existingIds.has(c.id))
+        
+        chats.value.push(...uniqueNextChats)
+        currentPage.value++
+        if (nextChats.length < limit.value) {
+          hasMore.value = false
+        } else {
+          prefetchNextPage()
+        }
+      } catch (err) {
+        console.warn('Failed to load more chats:', err)
+        hasMore.value = false
+      } finally {
+        isPrefetching.value = false
+      }
     }
   }
 
@@ -354,8 +429,14 @@ export const useChatStore = defineStore('chat', () => {
     errorList,
     errorChat,
     unreadCount,
+    currentPage,
+    limit,
+    hasMore,
+    prefetchedChats,
+    isPrefetching,
     fetchChats,
     openChat,
-    sendMessage
+    sendMessage,
+    loadMoreChats
   }
 })

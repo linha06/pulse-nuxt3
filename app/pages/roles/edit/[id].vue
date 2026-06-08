@@ -80,31 +80,31 @@ const handleSave = () => {
       </button>
       <div>
         <h2 class="text-xl font-extrabold tracking-tight text-foreground">Edit Role</h2>
-        <p class="text-xs text-muted-foreground">Modify permissions and description settings for this role.</p>
+        <p class="text-sm text-muted-foreground">Modify permissions and description settings for this role.</p>
       </div>
     </div>
 
-    <div v-if="isLoading" class="p-12 text-center text-xs text-muted-foreground">Loading role data...</div>
+    <div v-if="isLoading" class="p-12 text-center text-sm text-muted-foreground">Loading role data...</div>
 
     <div v-else class="glass-panel p-6 rounded-2xl space-y-6">
       <!-- Input fields -->
       <div class="space-y-4">
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-muted-foreground">Role Name</label>
+          <label class="text-sm font-semibold text-muted-foreground">Role Name</label>
           <input 
             v-model="roleName"
             type="text" 
             placeholder="Example: CS Supervisor" 
-            class="glass-input px-3 py-2 text-xs text-foreground bg-transparent" 
+            class="glass-input px-3 py-2 text-sm text-foreground bg-transparent" 
           />
         </div>
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-muted-foreground">Description</label>
+          <label class="text-sm font-semibold text-muted-foreground">Description</label>
           <textarea 
             v-model="roleDescription"
             placeholder="Describe the role's purpose..." 
             rows="3"
-            class="glass-input px-3 py-2 text-xs text-foreground bg-transparent"
+            class="glass-input px-3 py-2 text-sm text-foreground bg-transparent"
           ></textarea>
         </div>
       </div>
@@ -119,12 +119,12 @@ const handleSave = () => {
             :key="perm.module"
             class="grid grid-cols-1 md:grid-cols-4 gap-4 p-3 bg-muted/20 border border-border rounded-xl items-center"
           >
-            <span class="text-xs font-bold text-foreground">{{ perm.module }}</span>
+            <span class="text-sm font-bold text-foreground">{{ perm.module }}</span>
             <div class="md:col-span-3 flex gap-6">
               <label 
                 v-for="act in perm.actions" 
                 :key="act.name"
-                class="flex items-center gap-2 cursor-pointer text-xs text-muted-foreground select-none"
+                class="flex items-center gap-2 cursor-pointer text-sm text-muted-foreground select-none"
               >
                 <input 
                   v-model="act.checked"
@@ -142,13 +142,13 @@ const handleSave = () => {
       <div class="flex gap-3 pt-4">
         <button 
           @click="handleSave"
-          class="px-5 py-2.5 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-lg shadow-primary/20"
+          class="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-lg shadow-primary/20"
         >
           Save Changes
         </button>
         <NuxtLink 
           to="/roles"
-          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-border text-foreground hover:text-foreground text-xs font-semibold rounded-xl transition-all"
+          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-border text-foreground hover:text-foreground text-sm font-semibold rounded-xl transition-all"
         >
           Cancel
         </NuxtLink>

@@ -14,12 +14,12 @@ const permissions = ref([
   <div class="space-y-6">
     <div>
       <h2 class="text-xl font-extrabold text-foreground tracking-tight">Permissions List</h2>
-      <p class="text-xs text-muted-foreground">List of granular system access permissions mapped to user roles.</p>
+      <p class="text-sm text-muted-foreground">List of granular system access permissions mapped to user roles.</p>
     </div>
 
     <div class="glass-panel p-6 rounded-2xl space-y-4">
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
+        <table class="w-full text-left text-sm border-collapse">
           <thead>
             <tr class="border-b border-border text-muted-foreground">
               <th class="pb-3 font-semibold">Permission Key</th>

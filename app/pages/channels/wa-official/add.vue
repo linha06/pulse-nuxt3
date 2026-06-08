@@ -43,7 +43,7 @@ const finishCreation = () => {
       </button>
       <div>
         <h2 class="text-xl font-extrabold tracking-tight text-foreground">Connect WhatsApp Official Channel</h2>
-        <p class="text-xs text-muted-foreground">Configure WhatsApp Business Cloud API parameters to register your phone number.</p>
+        <p class="text-sm text-muted-foreground">Configure WhatsApp Business Cloud API parameters to register your phone number.</p>
       </div>
     </div>
 
@@ -58,20 +58,20 @@ const finishCreation = () => {
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Channel Name *</label>
-            <input v-model="formData.name" type="text" placeholder="e.g. CS Team WhatsApp" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Channel Name *</label>
+            <input v-model="formData.name" type="text" placeholder="e.g. CS Team WhatsApp" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Phone Number *</label>
-            <input v-model="formData.phone" type="text" placeholder="e.g. +6281234567890" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Phone Number *</label>
+            <input v-model="formData.phone" type="text" placeholder="e.g. +6281234567890" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">WhatsApp Business Account ID *</label>
-            <input v-model="formData.wabaId" type="text" placeholder="e.g. 109846271928372" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">WhatsApp Business Account ID *</label>
+            <input v-model="formData.wabaId" type="text" placeholder="e.g. 109846271928372" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Phone Number ID *</label>
-            <input v-model="formData.phoneNumberId" type="text" placeholder="e.g. 102938475610293" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Phone Number ID *</label>
+            <input v-model="formData.phoneNumberId" type="text" placeholder="e.g. 102938475610293" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
         </div>
       </div>
@@ -83,8 +83,8 @@ const finishCreation = () => {
           2. Access Token Configuration
         </h3>
         <div class="space-y-1">
-          <label class="text-[10px] font-bold text-muted-foreground uppercase">Permanent System User Access Token *</label>
-          <textarea v-model="formData.accessToken" placeholder="Paste your Meta System User Access Token here..." rows="4" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent"></textarea>
+          <label class="text-xs font-bold text-muted-foreground uppercase">Permanent System User Access Token *</label>
+          <textarea v-model="formData.accessToken" placeholder="Paste your Meta System User Access Token here..." rows="4" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent"></textarea>
         </div>
       </div>
 
@@ -93,14 +93,14 @@ const finishCreation = () => {
         <button 
           @click="handleSave"
           :disabled="isSubmitting"
-          class="px-5 py-2.5 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/20 flex items-center gap-1.5"
+          class="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/20 flex items-center gap-1.5"
         >
           <span v-if="isSubmitting" class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
           Connect WABA
         </button>
         <button 
           @click="router.back()"
-          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-border text-foreground text-xs font-semibold rounded-xl transition-all"
+          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-border text-foreground text-sm font-semibold rounded-xl transition-all"
         >
           Cancel
         </button>
@@ -116,9 +116,9 @@ const finishCreation = () => {
         </div>
         <div>
           <h3 class="text-sm font-bold text-foreground">WABA Connected</h3>
-          <p class="text-xs text-muted-foreground mt-1">Your official WABA phone number has been linked and registered successfully.</p>
+          <p class="text-sm text-muted-foreground mt-1">Your official WABA phone number has been linked and registered successfully.</p>
         </div>
-        <button @click="finishCreation" class="w-full py-2 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-opacity-95 transition-all">
+        <button @click="finishCreation" class="w-full py-2 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-opacity-95 transition-all">
           Back to WA Official List
         </button>
       </div>

@@ -44,7 +44,7 @@ const finishCreation = () => {
       </button>
       <div>
         <h2 class="text-xl font-extrabold tracking-tight text-foreground">Connect Email Channel</h2>
-        <p class="text-xs text-muted-foreground">Configure your SMTP settings to start sending and broadcasting emails.</p>
+        <p class="text-sm text-muted-foreground">Configure your SMTP settings to start sending and broadcasting emails.</p>
       </div>
     </div>
 
@@ -59,8 +59,8 @@ const finishCreation = () => {
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Channel Name *</label>
-            <input v-model="formData.name" type="text" placeholder="e.g. Sales Team Email" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Channel Name *</label>
+            <input v-model="formData.name" type="text" placeholder="e.g. Sales Team Email" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
         </div>
       </div>
@@ -73,24 +73,24 @@ const finishCreation = () => {
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-3 gap-4">
           <div class="md:col-span-2 space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">SMTP Host *</label>
-            <input v-model="formData.host" type="text" placeholder="e.g. smtp.gmail.com" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">SMTP Host *</label>
+            <input v-model="formData.host" type="text" placeholder="e.g. smtp.gmail.com" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Port *</label>
-            <input v-model.number="formData.port" type="number" placeholder="587" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Port *</label>
+            <input v-model.number="formData.port" type="number" placeholder="587" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">SMTP Username *</label>
-            <input v-model="formData.username" type="text" placeholder="e.g. user@example.com" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">SMTP Username *</label>
+            <input v-model="formData.username" type="text" placeholder="e.g. user@example.com" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">SMTP Password *</label>
-            <input v-model="formData.password" type="password" placeholder="********" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">SMTP Password *</label>
+            <input v-model="formData.password" type="password" placeholder="********" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-2 pt-4 flex items-center gap-2">
             <input v-model="formData.isSecure" type="checkbox" id="email-secure" class="rounded border-border text-primary focus:ring-primary w-4 h-4" />
-            <label for="email-secure" class="text-xs font-semibold text-foreground select-none cursor-pointer">Use Secure Connection (SSL/TLS)</label>
+            <label for="email-secure" class="text-sm font-semibold text-foreground select-none cursor-pointer">Use Secure Connection (SSL/TLS)</label>
           </div>
         </div>
       </div>
@@ -103,12 +103,12 @@ const finishCreation = () => {
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">From Email Address *</label>
-            <input v-model="formData.fromEmail" type="email" placeholder="e.g. sales@company.com" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">From Email Address *</label>
+            <input v-model="formData.fromEmail" type="email" placeholder="e.g. sales@company.com" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">From Name *</label>
-            <input v-model="formData.fromName" type="text" placeholder="e.g. CS Support Team" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">From Name *</label>
+            <input v-model="formData.fromName" type="text" placeholder="e.g. CS Support Team" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
         </div>
       </div>
@@ -118,14 +118,14 @@ const finishCreation = () => {
         <button 
           @click="handleSave"
           :disabled="isSubmitting"
-          class="px-5 py-2.5 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/20 flex items-center gap-1.5"
+          class="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/20 flex items-center gap-1.5"
         >
           <span v-if="isSubmitting" class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
           Connect Email
         </button>
         <button 
           @click="router.back()"
-          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-border text-foreground text-xs font-semibold rounded-xl transition-all"
+          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-border text-foreground text-sm font-semibold rounded-xl transition-all"
         >
           Cancel
         </button>
@@ -141,9 +141,9 @@ const finishCreation = () => {
         </div>
         <div>
           <h3 class="text-sm font-bold text-foreground">Email Connected</h3>
-          <p class="text-xs text-muted-foreground mt-1">Your email channel has been configured and connected successfully.</p>
+          <p class="text-sm text-muted-foreground mt-1">Your email channel has been configured and connected successfully.</p>
         </div>
-        <button @click="finishCreation" class="w-full py-2 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-opacity-95 transition-all">
+        <button @click="finishCreation" class="w-full py-2 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-opacity-95 transition-all">
           Back to Email List
         </button>
       </div>

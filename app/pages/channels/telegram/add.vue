@@ -40,7 +40,7 @@ const finishCreation = () => {
       </button>
       <div>
         <h2 class="text-xl font-extrabold tracking-tight text-foreground">Connect Telegram Bot</h2>
-        <p class="text-xs text-muted-foreground">Integrate your Telegram bot using the HTTP API token from BotFather.</p>
+        <p class="text-sm text-muted-foreground">Integrate your Telegram bot using the HTTP API token from BotFather.</p>
       </div>
     </div>
 
@@ -55,14 +55,14 @@ const finishCreation = () => {
         </h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Bot Name *</label>
-            <input v-model="formData.name" type="text" placeholder="e.g. CS Support Bot" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Bot Name *</label>
+            <input v-model="formData.name" type="text" placeholder="e.g. CS Support Bot" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Bot Username (Optional)</label>
+            <label class="text-xs font-bold text-muted-foreground uppercase">Bot Username (Optional)</label>
             <div class="relative">
-              <span class="absolute left-3 top-2.5 text-xs text-muted-foreground">@</span>
-              <input v-model="formData.username" type="text" placeholder="e.g. company_support_bot" class="w-full glass-input pl-7 pr-3 py-2 text-xs text-foreground bg-transparent" />
+              <span class="absolute left-3 top-2.5 text-sm text-muted-foreground">@</span>
+              <input v-model="formData.username" type="text" placeholder="e.g. company_support_bot" class="w-full glass-input pl-7 pr-3 py-2 text-sm text-foreground bg-transparent" />
             </div>
           </div>
         </div>
@@ -75,9 +75,9 @@ const finishCreation = () => {
           2. API Credentials
         </h3>
         <div class="space-y-1">
-          <label class="text-[10px] font-bold text-muted-foreground uppercase">Telegram Bot Token *</label>
-          <input v-model="formData.token" type="password" placeholder="123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ" class="w-full glass-input px-3 py-2.5 text-xs text-foreground bg-transparent" />
-          <span class="text-[9px] text-muted-foreground block">Obtain this token from @BotFather inside the Telegram app.</span>
+          <label class="text-xs font-bold text-muted-foreground uppercase">Telegram Bot Token *</label>
+          <input v-model="formData.token" type="password" placeholder="123456789:ABCdefGhIJKlmNoPQRsTUVwxyZ" class="w-full glass-input px-3 py-2.5 text-sm text-foreground bg-transparent" />
+          <span class="text-xs text-muted-foreground block">Obtain this token from @BotFather inside the Telegram app.</span>
         </div>
       </div>
 
@@ -88,8 +88,8 @@ const finishCreation = () => {
           3. Additional Info
         </h3>
         <div class="space-y-1">
-          <label class="text-[10px] font-bold text-muted-foreground uppercase">Description / Internal Notes</label>
-          <textarea v-model="formData.description" placeholder="Brief note about what this bot handles..." rows="3" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent"></textarea>
+          <label class="text-xs font-bold text-muted-foreground uppercase">Description / Internal Notes</label>
+          <textarea v-model="formData.description" placeholder="Brief note about what this bot handles..." rows="3" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent"></textarea>
         </div>
       </div>
 
@@ -98,14 +98,14 @@ const finishCreation = () => {
         <button 
           @click="handleSave"
           :disabled="isSubmitting"
-          class="px-5 py-2.5 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/20 flex items-center gap-1.5"
+          class="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/20 flex items-center gap-1.5"
         >
           <span v-if="isSubmitting" class="w-3.5 h-3.5 border-2 border-white border-t-transparent rounded-full animate-spin"></span>
           Connect Bot
         </button>
         <button 
           @click="router.back()"
-          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-border text-foreground text-xs font-semibold rounded-xl transition-all"
+          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-border text-foreground text-sm font-semibold rounded-xl transition-all"
         >
           Cancel
         </button>
@@ -121,9 +121,9 @@ const finishCreation = () => {
         </div>
         <div>
           <h3 class="text-sm font-bold text-foreground">Bot Connected</h3>
-          <p class="text-xs text-muted-foreground mt-1">Your Telegram bot has been registered and connected successfully.</p>
+          <p class="text-sm text-muted-foreground mt-1">Your Telegram bot has been registered and connected successfully.</p>
         </div>
-        <button @click="finishCreation" class="w-full py-2 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-opacity-95 transition-all">
+        <button @click="finishCreation" class="w-full py-2 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-opacity-95 transition-all">
           Back to Telegram List
         </button>
       </div>

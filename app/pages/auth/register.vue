@@ -69,18 +69,18 @@ const handleRegister = async () => {
           <span class="font-bold text-white text-xl">P</span>
         </div>
         <h2 class="text-2xl font-extrabold tracking-tight text-foreground mt-2">Create Account</h2>
-        <p class="text-xs text-muted-foreground">Join Pulse Omnichannel today</p>
+        <p class="text-sm text-muted-foreground">Join Pulse Omnichannel today</p>
       </div>
 
       <!-- Alerts -->
-      <div v-if="errorMessage" class="p-3 bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-200 text-xs rounded-xl flex items-center gap-2">
+      <div v-if="errorMessage" class="p-3 bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-200 text-sm rounded-xl flex items-center gap-2">
         <svg class="w-4 h-4 flex-shrink-0 text-rose-500 dark:text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
         </svg>
         <span>{{ errorMessage }}</span>
       </div>
 
-      <div v-if="successMessage" class="p-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-650 dark:text-emerald-200 text-xs rounded-xl flex items-center gap-2">
+      <div v-if="successMessage" class="p-3 bg-emerald-500/10 border border-emerald-500/30 text-emerald-650 dark:text-emerald-200 text-sm rounded-xl flex items-center gap-2">
         <svg class="w-4 h-4 flex-shrink-0 text-emerald-600 dark:text-emerald-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 12l2 2 4-4m6 2a9 9 0 11-18 0 9 9 0 0118 0z" />
         </svg>
@@ -90,7 +90,7 @@ const handleRegister = async () => {
       <!-- Register Form -->
       <form @submit.prevent="handleRegister" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-muted-foreground">FullName</label>
+          <label class="text-sm font-semibold text-muted-foreground">FullName</label>
           <input 
             v-model="name"
             type="text" 
@@ -100,7 +100,7 @@ const handleRegister = async () => {
         </div>
 
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-muted-foreground">Email Address</label>
+          <label class="text-sm font-semibold text-muted-foreground">Email Address</label>
           <input 
             v-model="email"
             type="email" 
@@ -111,7 +111,7 @@ const handleRegister = async () => {
         </div>
 
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-muted-foreground">Password</label>
+          <label class="text-sm font-semibold text-muted-foreground">Password</label>
           <input 
             v-model="password"
             type="password" 
@@ -122,7 +122,7 @@ const handleRegister = async () => {
         </div>
 
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-muted-foreground">Confirm Password</label>
+          <label class="text-sm font-semibold text-muted-foreground">Confirm Password</label>
           <input 
             v-model="confirmPassword"
             type="password" 
@@ -134,7 +134,7 @@ const handleRegister = async () => {
 
         <!-- Terms Agreement -->
         <div class="flex items-center justify-between mt-1">
-          <label class="flex items-center gap-2 cursor-pointer text-xs text-muted-foreground select-none">
+          <label class="flex items-center gap-2 cursor-pointer text-sm text-muted-foreground select-none">
             <input 
               v-model="agreeTerms"
               type="checkbox"
@@ -155,7 +155,7 @@ const handleRegister = async () => {
       </form>
 
       <!-- Bottom link -->
-      <div class="text-center text-xs text-muted-foreground mt-2">
+      <div class="text-center text-sm text-muted-foreground mt-2">
         Already have an account? 
         <NuxtLink to="/auth/login" class="text-primary hover:underline font-semibold ml-1">Sign in here</NuxtLink>
       </div>

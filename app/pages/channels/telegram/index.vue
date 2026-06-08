@@ -41,9 +41,9 @@ onMounted(async () => {
           <span class="w-2 h-2 rounded-full bg-sky-500"></span>
           Telegram Channels
         </h2>
-        <p class="text-xs text-muted-foreground">Manage your Telegram bot connections and automated notifications.</p>
+        <p class="text-sm text-muted-foreground">Manage your Telegram bot connections and automated notifications.</p>
       </div>
-      <NuxtLink to="/channels/telegram/add" class="px-4 py-2 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/10 flex items-center gap-1.5 self-start sm:self-auto">
+      <NuxtLink to="/channels/telegram/add" class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/10 flex items-center gap-1.5 self-start sm:self-auto">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" /></svg>
         Connect Bot
       </NuxtLink>
@@ -51,16 +51,16 @@ onMounted(async () => {
 
     <div class="glass-panel p-4 rounded-2xl">
       <div class="relative">
-        <input v-model="searchQuery" type="text" placeholder="Search by bot name or username..." class="w-full glass-input pl-9 pr-4 py-2 text-xs text-foreground bg-transparent" />
+        <input v-model="searchQuery" type="text" placeholder="Search by bot name or username..." class="w-full glass-input pl-9 pr-4 py-2 text-sm text-foreground bg-transparent" />
         <svg class="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
       </div>
     </div>
 
     <div class="glass-panel rounded-2xl overflow-hidden">
-      <div v-if="isLoading" class="p-8 text-center text-xs text-muted-foreground">Loading...</div>
-      <div v-else-if="filteredChannels.length === 0" class="p-8 text-center text-xs text-muted-foreground">No Telegram channels found.</div>
+      <div v-if="isLoading" class="p-8 text-center text-sm text-muted-foreground">Loading...</div>
+      <div v-else-if="filteredChannels.length === 0" class="p-8 text-center text-sm text-muted-foreground">No Telegram channels found.</div>
       <div v-else class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
+        <table class="w-full text-left text-sm border-collapse">
           <thead><tr class="border-b border-border text-muted-foreground">
             <th class="px-5 py-3 font-semibold">Bot Name</th>
             <th class="px-5 py-3 font-semibold">Username</th>
@@ -72,7 +72,7 @@ onMounted(async () => {
               <td class="px-5 py-3 font-semibold">{{ ch.name }}</td>
               <td class="px-5 py-3 font-mono text-muted-foreground">@{{ ch.username }}</td>
               <td class="px-5 py-3">
-                <span class="px-2 py-0.5 text-[9px] font-bold rounded-md bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
+                <span class="px-2 py-0.5 text-xs font-bold rounded-md bg-emerald-500/10 text-emerald-500 border border-emerald-500/20">
                   {{ ch.status || 'Active' }}
                 </span>
               </td>

@@ -46,7 +46,7 @@ const handleSendEmail = () => {
     <div class="w-56 border-r border-border flex flex-col p-4 gap-4">
       <button 
         @click="isComposing = true; selectedEmail = null"
-        class="w-full py-2.5 bg-primary text-white text-xs font-bold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/25 flex items-center justify-center gap-1.5"
+        class="w-full py-2.5 bg-primary text-white text-sm font-bold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/25 flex items-center justify-center gap-1.5"
       >
         <span>Compose Email</span>
         <svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24">
@@ -58,21 +58,21 @@ const handleSendEmail = () => {
       <nav class="space-y-1">
         <button 
           @click="currentFolder = 'inbox'; isComposing = false; selectedEmail = null"
-          class="w-full flex items-center gap-3 px-3 py-2 text-xs font-medium rounded-lg transition-colors text-left"
+          class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors text-left"
           :class="[currentFolder === 'inbox' && !isComposing ? 'bg-primary/10 text-primary font-bold' : 'text-muted-foreground hover:bg-slate-200/50 dark:hover:bg-slate-800/40 hover:text-foreground']"
         >
           <span>Inbox</span>
         </button>
         <button 
           @click="currentFolder = 'sent'; isComposing = false; selectedEmail = null"
-          class="w-full flex items-center gap-3 px-3 py-2 text-xs font-medium rounded-lg transition-colors text-left"
+          class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors text-left"
           :class="[currentFolder === 'sent' && !isComposing ? 'bg-primary/10 text-primary font-bold' : 'text-muted-foreground hover:bg-slate-200/50 dark:hover:bg-slate-800/40 hover:text-foreground']"
         >
           <span>Sent</span>
         </button>
         <button 
           @click="currentFolder = 'draft'; isComposing = false; selectedEmail = null"
-          class="w-full flex items-center gap-3 px-3 py-2 text-xs font-medium rounded-lg transition-colors text-left"
+          class="w-full flex items-center gap-3 px-3 py-2 text-sm font-medium rounded-lg transition-colors text-left"
           :class="[currentFolder === 'draft' && !isComposing ? 'bg-primary/10 text-primary font-bold' : 'text-muted-foreground hover:bg-slate-200/50 dark:hover:bg-slate-800/40 hover:text-foreground']"
         >
           <span>Drafts</span>
@@ -89,7 +89,7 @@ const handleSendEmail = () => {
         <h3 class="text-sm font-bold text-foreground uppercase tracking-wider capitalize">{{ currentFolder }}</h3>
       </div>
       <div class="flex-1 overflow-y-auto divide-y divide-border/40">
-        <div v-if="emails.filter(e => e.folder === currentFolder).length === 0" class="p-6 text-center text-xs text-muted-foreground">
+        <div v-if="emails.filter(e => e.folder === currentFolder).length === 0" class="p-6 text-center text-sm text-muted-foreground">
           Folder is empty.
         </div>
         <button 
@@ -100,11 +100,11 @@ const handleSendEmail = () => {
           :class="[selectedEmail?.id === email.id ? 'border-primary bg-primary/5 dark:bg-slate-800/20' : 'border-transparent']"
         >
           <div class="flex justify-between items-baseline">
-            <span class="font-bold text-xs text-foreground truncate max-w-[140px]">{{ email.from }}</span>
-            <span class="text-[9px] text-muted-foreground">{{ email.date }}</span>
+            <span class="font-bold text-sm text-foreground truncate max-w-[140px]">{{ email.from }}</span>
+            <span class="text-xs text-muted-foreground">{{ email.date }}</span>
           </div>
-          <h4 class="text-xs font-semibold text-foreground truncate">{{ email.subject }}</h4>
-          <p class="text-[11px] text-muted-foreground truncate">{{ email.preview }}</p>
+          <h4 class="text-sm font-semibold text-foreground truncate">{{ email.subject }}</h4>
+          <p class="text-xs text-muted-foreground truncate">{{ email.preview }}</p>
         </button>
       </div>
     </div>
@@ -121,7 +121,7 @@ const handleSendEmail = () => {
             </svg>
           </div>
           <h3 class="text-sm font-bold text-foreground">No Email Selected</h3>
-          <p class="text-xs text-muted-foreground">Select a message from the list on the left, or compose a new email to get started.</p>
+          <p class="text-sm text-muted-foreground">Select a message from the list on the left, or compose a new email to get started.</p>
         </div>
       </div>
 
@@ -129,57 +129,57 @@ const handleSendEmail = () => {
       <template v-else-if="selectedEmail">
         <div class="h-16 border-b border-border px-6 flex items-center justify-between bg-muted/10 dark:bg-slate-900/35">
           <div class="flex flex-col text-left leading-tight">
-            <span class="text-xs font-bold text-foreground">From: {{ selectedEmail.from }}</span>
-            <span class="text-[9px] text-muted-foreground mt-0.5">{{ selectedEmail.date }}</span>
+            <span class="text-sm font-bold text-foreground">From: {{ selectedEmail.from }}</span>
+            <span class="text-xs text-muted-foreground mt-0.5">{{ selectedEmail.date }}</span>
           </div>
-          <button class="px-3 py-1.5 bg-muted/40 hover:bg-muted/60 dark:bg-slate-900 border border-border text-foreground text-xs font-bold rounded-lg transition-colors">
+          <button class="px-3 py-1.5 bg-muted/40 hover:bg-muted/60 dark:bg-slate-900 border border-border text-foreground text-sm font-bold rounded-lg transition-colors">
             Reply
           </button>
         </div>
         <div class="flex-1 p-6 overflow-y-auto space-y-4">
           <h2 class="text-base font-extrabold text-foreground tracking-tight leading-snug">{{ selectedEmail.subject }}</h2>
           <div class="h-px bg-border"></div>
-          <p class="text-xs text-foreground/80 whitespace-pre-line leading-relaxed">{{ selectedEmail.body }}</p>
+          <p class="text-sm text-foreground/80 whitespace-pre-line leading-relaxed">{{ selectedEmail.body }}</p>
         </div>
       </template>
 
       <!-- Compose Pane -->
       <template v-else-if="isComposing">
         <div class="h-16 border-b border-border px-6 flex items-center justify-between bg-muted/10 dark:bg-slate-900/35">
-          <h3 class="text-xs font-bold text-foreground uppercase tracking-wider">Compose New Email</h3>
+          <h3 class="text-sm font-bold text-foreground uppercase tracking-wider">Compose New Email</h3>
           <button 
             @click="handleSendEmail"
-            class="px-4 py-1.5 bg-primary text-white text-xs font-bold rounded-lg hover:bg-opacity-95 shadow-md shadow-primary/20"
+            class="px-4 py-1.5 bg-primary text-white text-sm font-bold rounded-lg hover:bg-opacity-95 shadow-md shadow-primary/20"
           >
             Send
           </button>
         </div>
         <div class="flex-1 p-6 overflow-y-auto space-y-4">
           <div class="flex flex-col gap-1.5">
-            <label class="text-[10px] font-semibold text-muted-foreground">To</label>
+            <label class="text-xs font-semibold text-muted-foreground">To</label>
             <input 
               v-model="emailTo"
               type="email" 
               placeholder="client@business.com" 
-              class="glass-input px-3 py-2.5 text-xs text-foreground bg-transparent" 
+              class="glass-input px-3 py-2.5 text-sm text-foreground bg-transparent" 
             />
           </div>
           <div class="flex flex-col gap-1.5">
-            <label class="text-[10px] font-semibold text-muted-foreground">Subject</label>
+            <label class="text-xs font-semibold text-muted-foreground">Subject</label>
             <input 
               v-model="emailSubject"
               type="text" 
               placeholder="Enter email subject..." 
-              class="glass-input px-3 py-2.5 text-xs text-foreground bg-transparent" 
+              class="glass-input px-3 py-2.5 text-sm text-foreground bg-transparent" 
             />
           </div>
           <div class="flex flex-col gap-1.5 flex-1 h-[calc(100%-12rem)]">
-            <label class="text-[10px] font-semibold text-muted-foreground">Email Body</label>
+            <label class="text-xs font-semibold text-muted-foreground">Email Body</label>
             <textarea 
               v-model="emailBody"
               placeholder="Type your email message here..." 
               rows="10"
-              class="flex-1 glass-input px-3 py-3 text-xs text-foreground bg-transparent"
+              class="flex-1 glass-input px-3 py-3 text-sm text-foreground bg-transparent"
             ></textarea>
           </div>
         </div>

@@ -50,11 +50,11 @@ const handleLogin = async () => {
           <span class="font-bold text-white text-xl">P</span>
         </div>
         <h2 class="text-2xl font-extrabold tracking-tight text-foreground mt-2">Welcome Back</h2>
-        <p class="text-xs text-muted-foreground">Sign in to your Pulse Omnichannel account</p>
+        <p class="text-sm text-muted-foreground">Sign in to your Pulse Omnichannel account</p>
       </div>
 
       <!-- Error Alerts -->
-      <div v-if="errorMessage" class="p-3 bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-200 text-xs rounded-xl flex items-center gap-2">
+      <div v-if="errorMessage" class="p-3 bg-rose-500/10 border border-rose-500/30 text-rose-600 dark:text-rose-200 text-sm rounded-xl flex items-center gap-2">
         <svg class="w-4 h-4 flex-shrink-0 text-rose-500 dark:text-rose-400" fill="none" stroke="currentColor" viewBox="0 0 24 24">
           <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 9v2m0 4h.01m-6.938 4h13.856c1.54 0 2.502-1.667 1.732-3L13.732 4c-.77-1.333-2.694-1.333-3.464 0L3.34 16c-.77 1.333.192 3 1.732 3z" />
         </svg>
@@ -64,7 +64,7 @@ const handleLogin = async () => {
       <!-- Login Form -->
       <form @submit.prevent="handleLogin" class="flex flex-col gap-4">
         <div class="flex flex-col gap-1.5">
-          <label class="text-xs font-semibold text-muted-foreground">Email Address</label>
+          <label class="text-sm font-semibold text-muted-foreground">Email Address</label>
           <input 
             v-model="email"
             type="email" 
@@ -76,8 +76,8 @@ const handleLogin = async () => {
 
         <div class="flex flex-col gap-1.5">
           <div class="flex justify-between items-center">
-            <label class="text-xs font-semibold text-muted-foreground">Password</label>
-            <a href="#" class="text-[10px] text-primary hover:underline font-medium">Forgot password?</a>
+            <label class="text-sm font-semibold text-muted-foreground">Password</label>
+            <a href="#" class="text-xs text-primary hover:underline font-medium">Forgot password?</a>
           </div>
           <input 
             v-model="password"
@@ -90,7 +90,7 @@ const handleLogin = async () => {
 
         <!-- Remember Me Checkbox -->
         <div class="flex items-center justify-between mt-1">
-          <label class="flex items-center gap-2 cursor-pointer text-xs text-muted-foreground select-none">
+          <label class="flex items-center gap-2 cursor-pointer text-sm text-muted-foreground select-none">
             <input 
               v-model="rememberMe"
               type="checkbox"
@@ -111,7 +111,7 @@ const handleLogin = async () => {
       </form>
 
       <!-- Bottom link -->
-      <div class="text-center text-xs text-muted-foreground mt-2">
+      <div class="text-center text-sm text-muted-foreground mt-2">
         Don't have an account? 
         <NuxtLink to="/auth/register" class="text-primary hover:underline font-semibold ml-1">Create an account</NuxtLink>
       </div>

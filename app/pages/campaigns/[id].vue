@@ -93,32 +93,32 @@ onMounted(async () => {
           {{ campaign?.name || 'Loading Campaign...' }}
         </h2>
         <div class="flex items-center gap-2 mt-1">
-          <span v-if="campaign" class="px-2 py-0.5 text-[9px] font-bold rounded-md border"
+          <span v-if="campaign" class="px-2 py-0.5 text-xs font-bold rounded-md border"
             :class="campaign.status ? 'bg-emerald-500/10 text-emerald-500 border-emerald-500/20' : 'bg-slate-500/10 text-slate-500 border-slate-500/20'">
             {{ campaign.status ? 'Active' : 'Inactive' }}
           </span>
-          <span class="text-xs text-muted-foreground font-mono" v-if="campaign">
+          <span class="text-sm text-muted-foreground font-mono" v-if="campaign">
             Code: {{ campaign.code }}
           </span>
         </div>
       </div>
     </div>
 
-    <div v-if="isLoading" class="p-12 text-center text-xs text-muted-foreground">Loading details...</div>
+    <div v-if="isLoading" class="p-12 text-center text-sm text-muted-foreground">Loading details...</div>
 
     <template v-else-if="campaign">
       <!-- Summary Cards -->
       <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
         <div class="glass-panel p-4 rounded-2xl">
-          <div class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Total Contacts</div>
+          <div class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Total Contacts</div>
           <div class="text-xl font-extrabold text-foreground mt-1">{{ campaign.totalData || campaign.contacts?.data?.length || 0 }}</div>
         </div>
         <div class="glass-panel p-4 rounded-2xl">
-          <div class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Expiration Date</div>
+          <div class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Expiration Date</div>
           <div class="text-sm font-semibold text-foreground mt-1.5">{{ formatDate(campaign.expiredAt) }}</div>
         </div>
         <div class="glass-panel p-4 rounded-2xl">
-          <div class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider">Created Date</div>
+          <div class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Created Date</div>
           <div class="text-sm font-semibold text-foreground mt-1.5">{{ formatDate(campaign.createdAt) }}</div>
         </div>
       </div>
@@ -128,11 +128,11 @@ onMounted(async () => {
         <div class="px-5 py-4 border-b border-border">
           <h3 class="text-sm font-bold text-foreground">Uploaded Recipient List</h3>
         </div>
-        <div v-if="!campaign.contacts?.data || campaign.contacts.data.length === 0" class="p-8 text-center text-xs text-muted-foreground">
+        <div v-if="!campaign.contacts?.data || campaign.contacts.data.length === 0" class="p-8 text-center text-sm text-muted-foreground">
           No contacts associated with this campaign.
         </div>
         <div v-else class="overflow-x-auto">
-          <table class="w-full text-left text-xs border-collapse">
+          <table class="w-full text-left text-sm border-collapse">
             <thead>
               <tr class="border-b border-border text-muted-foreground">
                 <th class="px-5 py-3 font-semibold">Name</th>

@@ -104,7 +104,7 @@ const handleSave = async () => {
       </button>
       <div>
         <h2 class="text-xl font-extrabold tracking-tight text-foreground">Create New Auto-Bot</h2>
-        <p class="text-xs text-muted-foreground">Set up a new keyword-triggered chatbot for WhatsApp integration.</p>
+        <p class="text-sm text-muted-foreground">Set up a new keyword-triggered chatbot for WhatsApp integration.</p>
       </div>
     </div>
 
@@ -116,18 +116,18 @@ const handleSave = async () => {
         <h3 class="text-sm font-bold text-foreground border-b border-border pb-2">General Information</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Bot Name *</label>
-            <input v-model="formData.name" type="text" placeholder="e.g. FAQ Support Bot" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Bot Name *</label>
+            <input v-model="formData.name" type="text" placeholder="e.g. FAQ Support Bot" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Bot Code (Unique ID) *</label>
-            <input v-model="formData.code" type="text" placeholder="e.g. support_faq_v1" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Bot Code (Unique ID) *</label>
+            <input v-model="formData.code" type="text" placeholder="e.g. support_faq_v1" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
 
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">WABA Account *</label>
-            <select v-model="formData.waba" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent">
+            <label class="text-xs font-bold text-muted-foreground uppercase">WABA Account *</label>
+            <select v-model="formData.waba" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent">
               <option value="" disabled>Select WABA Account</option>
               <option v-for="acc in wabaAccounts" :key="acc.id || acc._id" :value="acc.id || acc._id">{{ acc.verifiedName || acc.name }}</option>
             </select>
@@ -135,12 +135,12 @@ const handleSave = async () => {
 
           <div class="space-y-2 pt-4 flex items-center gap-2">
             <input v-model="formData.isActive" type="checkbox" id="bot-status" class="rounded border-border text-primary focus:ring-primary w-4 h-4" />
-            <label for="bot-status" class="text-xs font-semibold text-foreground select-none cursor-pointer">Bot is Active</label>
+            <label for="bot-status" class="text-sm font-semibold text-foreground select-none cursor-pointer">Bot is Active</label>
           </div>
 
           <div class="col-span-1 md:col-span-2 space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Description</label>
-            <textarea v-model="formData.description" placeholder="Briefly describe the purpose of this bot..." rows="3" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent"></textarea>
+            <label class="text-xs font-bold text-muted-foreground uppercase">Description</label>
+            <textarea v-model="formData.description" placeholder="Briefly describe the purpose of this bot..." rows="3" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent"></textarea>
           </div>
         </div>
       </div>
@@ -150,16 +150,16 @@ const handleSave = async () => {
         <h3 class="text-sm font-bold text-foreground border-b border-border pb-2">Session Configuration</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Session Timeout (Minutes)</label>
-            <input v-model.number="formData.timeoutMinutes" type="number" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Session Timeout (Minutes)</label>
+            <input v-model.number="formData.timeoutMinutes" type="number" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Max Idle Time (Minutes)</label>
-            <input v-model.number="formData.maxIdleMinutes" type="number" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Max Idle Time (Minutes)</label>
+            <input v-model.number="formData.maxIdleMinutes" type="number" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="col-span-1 md:col-span-2 space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Idle Expiry Message</label>
-            <input v-model="formData.idleMessage" type="text" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Idle Expiry Message</label>
+            <input v-model="formData.idleMessage" type="text" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
         </div>
       </div>
@@ -170,14 +170,14 @@ const handleSave = async () => {
         
         <div class="flex items-center gap-2 mb-2">
           <input v-model="formData.useSchedule" type="checkbox" id="bot-schedule-enabled" class="rounded border-border text-primary focus:ring-primary w-4 h-4" />
-          <label for="bot-schedule-enabled" class="text-xs font-semibold text-foreground select-none cursor-pointer">Use Weekly Schedule</label>
+          <label for="bot-schedule-enabled" class="text-sm font-semibold text-foreground select-none cursor-pointer">Use Weekly Schedule</label>
         </div>
 
         <div v-if="formData.useSchedule" class="space-y-3 pt-2">
           <div class="grid grid-cols-1 sm:grid-cols-3 gap-3">
             <div class="space-y-1">
-              <label class="text-[10px] font-bold text-muted-foreground uppercase">Schedule Timezone</label>
-              <select v-model="formData.timezone" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent">
+              <label class="text-xs font-bold text-muted-foreground uppercase">Schedule Timezone</label>
+              <select v-model="formData.timezone" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent">
                 <option value="Asia/Jakarta">Asia/Jakarta (GMT+7)</option>
                 <option value="Asia/Makassar">Asia/Makassar (GMT+8)</option>
                 <option value="Asia/Jayapura">Asia/Jayapura (GMT+9)</option>
@@ -185,22 +185,22 @@ const handleSave = async () => {
               </select>
             </div>
             <div class="sm:col-span-2 space-y-1">
-              <label class="text-[10px] font-bold text-muted-foreground uppercase">Outside Schedule Auto-Reply Message</label>
-              <input v-model="formData.outsideScheduleMessage" type="text" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+              <label class="text-xs font-bold text-muted-foreground uppercase">Outside Schedule Auto-Reply Message</label>
+              <input v-model="formData.outsideScheduleMessage" type="text" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
             </div>
           </div>
 
           <div class="border border-border rounded-xl p-3 space-y-2">
             <div v-for="item in formData.schedule" :key="item.day" class="flex flex-wrap items-center justify-between gap-4 py-2 border-b border-border/40 last:border-b-0">
-              <span class="text-xs font-semibold text-foreground w-24">{{ item.label }}</span>
+              <span class="text-sm font-semibold text-foreground w-24">{{ item.label }}</span>
               <div class="flex items-center gap-4 flex-1 justify-end">
                 <div class="flex items-center gap-1.5">
                   <input v-model="item.isActive" type="checkbox" :id="`active-${item.day}`" class="rounded border-border text-primary focus:ring-primary w-3.5 h-3.5" />
-                  <label :for="`active-${item.day}`" class="text-[11px] text-muted-foreground">Open</label>
+                  <label :for="`active-${item.day}`" class="text-xs text-muted-foreground">Open</label>
                 </div>
-                <input v-model="item.startTime" type="time" :disabled="!item.isActive" class="glass-input px-2 py-1 text-[11px] text-foreground bg-transparent w-24 disabled:opacity-40" />
-                <span class="text-xs text-muted-foreground">to</span>
-                <input v-model="item.endTime" type="time" :disabled="!item.isActive" class="glass-input px-2 py-1 text-[11px] text-foreground bg-transparent w-24 disabled:opacity-40" />
+                <input v-model="item.startTime" type="time" :disabled="!item.isActive" class="glass-input px-2 py-1 text-xs text-foreground bg-transparent w-24 disabled:opacity-40" />
+                <span class="text-sm text-muted-foreground">to</span>
+                <input v-model="item.endTime" type="time" :disabled="!item.isActive" class="glass-input px-2 py-1 text-xs text-foreground bg-transparent w-24 disabled:opacity-40" />
               </div>
             </div>
           </div>
@@ -212,12 +212,12 @@ const handleSave = async () => {
         <h3 class="text-sm font-bold text-foreground border-b border-border pb-2">Fallback Configuration</h3>
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Unknown Input Message</label>
-            <input v-model="formData.unknownInputMessage" type="text" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Unknown Input Message</label>
+            <input v-model="formData.unknownInputMessage" type="text" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="space-y-1">
-            <label class="text-[10px] font-bold text-muted-foreground uppercase">Max Retries before Exiting Flow</label>
-            <input v-model.number="formData.maxRetries" type="number" class="w-full glass-input px-3 py-2 text-xs text-foreground bg-transparent" />
+            <label class="text-xs font-bold text-muted-foreground uppercase">Max Retries before Exiting Flow</label>
+            <input v-model.number="formData.maxRetries" type="number" class="w-full glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
         </div>
       </div>
@@ -226,13 +226,13 @@ const handleSave = async () => {
       <div class="flex gap-3 pt-4 border-t border-border">
         <button 
           @click="handleSave"
-          class="px-5 py-2.5 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/20"
+          class="px-5 py-2.5 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/20"
         >
           Create & Build Flow
         </button>
         <button 
           @click="router.back()"
-          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-border text-foreground text-xs font-semibold rounded-xl transition-all"
+          class="px-5 py-2.5 bg-slate-100 hover:bg-slate-200 dark:bg-slate-900 border border-border text-foreground text-sm font-semibold rounded-xl transition-all"
         >
           Cancel
         </button>

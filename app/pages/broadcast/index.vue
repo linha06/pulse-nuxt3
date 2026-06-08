@@ -96,9 +96,9 @@ onMounted(() => fetchBroadcasts())
           <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M11 5.882V19.24a1.76 1.76 0 01-3.417.592l-2.147-6.15M18 13a3 3 0 100-6M5.436 13.683A4.001 4.001 0 017 6h1.832c4.1 0 7.625-1.234 9.168-3v14c-1.543-1.766-5.067-3-9.168-3H7a3.988 3.988 0 01-1.564-.317z" /></svg>
           WhatsApp Broadcast
         </h2>
-        <p class="text-xs text-muted-foreground">Manage and track your official WABA broadcast messages.</p>
+        <p class="text-sm text-muted-foreground">Manage and track your official WABA broadcast messages.</p>
       </div>
-      <NuxtLink to="/broadcast/create" class="px-4 py-2 bg-primary text-white text-xs font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/10 flex items-center gap-1.5 self-start sm:self-auto">
+      <NuxtLink to="/broadcast/create" class="px-4 py-2 bg-primary text-white text-sm font-semibold rounded-xl hover:bg-opacity-95 transition-all shadow-md shadow-primary/10 flex items-center gap-1.5 self-start sm:self-auto">
         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M12 4v16m8-8H4" /></svg>
         New Broadcast
       </NuxtLink>
@@ -107,17 +107,17 @@ onMounted(() => fetchBroadcasts())
     <!-- Filters -->
     <div class="glass-panel p-4 rounded-2xl">
       <div class="relative">
-        <input v-model="searchQuery" type="text" placeholder="Search broadcast campaigns..." class="w-full glass-input pl-9 pr-4 py-2 text-xs text-foreground bg-transparent" />
+        <input v-model="searchQuery" type="text" placeholder="Search broadcast campaigns..." class="w-full glass-input pl-9 pr-4 py-2 text-sm text-foreground bg-transparent" />
         <svg class="w-3.5 h-3.5 text-muted-foreground absolute left-3 top-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z" /></svg>
       </div>
     </div>
 
     <!-- Listing Table -->
     <div class="glass-panel rounded-2xl overflow-hidden">
-      <div v-if="isLoading" class="p-8 text-center text-xs text-muted-foreground">Loading broadcasts...</div>
-      <div v-else-if="filteredBroadcasts.length === 0" class="p-8 text-center text-xs text-muted-foreground">No broadcasts found.</div>
+      <div v-if="isLoading" class="p-8 text-center text-sm text-muted-foreground">Loading broadcasts...</div>
+      <div v-else-if="filteredBroadcasts.length === 0" class="p-8 text-center text-sm text-muted-foreground">No broadcasts found.</div>
       <div v-else class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
+        <table class="w-full text-left text-sm border-collapse">
           <thead>
             <tr class="border-b border-border text-muted-foreground">
               <th class="px-5 py-3 font-semibold">Broadcast Name</th>
@@ -133,7 +133,7 @@ onMounted(() => fetchBroadcasts())
               <td class="px-5 py-3 font-semibold text-foreground">
                 <div class="flex flex-col">
                   <span>{{ b.name }}</span>
-                  <span class="text-[9px] text-muted-foreground font-mono">ID: {{ b._id }}</span>
+                  <span class="text-xs text-muted-foreground font-mono">ID: {{ b._id }}</span>
                 </div>
               </td>
               <td class="px-5 py-3 font-mono text-muted-foreground">{{ b.template?.name || '-' }}</td>
@@ -142,12 +142,12 @@ onMounted(() => fetchBroadcasts())
               </td>
               <td class="px-5 py-3 text-muted-foreground font-mono">{{ formatDate(b.scheduledAt) }}</td>
               <td class="px-5 py-3">
-                <span class="px-2 py-0.5 text-[9px] font-bold rounded-md border uppercase" :class="getStatusBadgeClass(b.status)">
+                <span class="px-2 py-0.5 text-xs font-bold rounded-md border uppercase" :class="getStatusBadgeClass(b.status)">
                   {{ b.status }}
                 </span>
               </td>
               <td class="px-5 py-3 text-center" @click.stop>
-                <NuxtLink :to="`/broadcast/${b._id}`" class="px-3 py-1 text-[10px] font-bold rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-all">
+                <NuxtLink :to="`/broadcast/${b._id}`" class="px-3 py-1 text-xs font-bold rounded-lg bg-primary/10 text-primary hover:bg-primary/20 transition-all">
                   View Detail
                 </NuxtLink>
               </td>

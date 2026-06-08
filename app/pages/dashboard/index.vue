@@ -175,13 +175,13 @@ onMounted(() => {
           </svg>
           <span>Dashboard Overview</span>
         </h2>
-        <p class="text-xs text-muted-foreground">Monitor real-time omnichannel traffic, customer SLA, and automation performance.</p>
+        <p class="text-sm text-muted-foreground">Monitor real-time omnichannel traffic, customer SLA, and automation performance.</p>
       </div>
 
       <button 
         @click="fetchDashboardData"
         :disabled="isLoading"
-        class="glass-panel px-4 py-2 text-xs font-semibold text-foreground hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all flex items-center justify-center gap-2 rounded-xl border border-border disabled:opacity-50"
+        class="glass-panel px-4 py-2 text-sm font-semibold text-foreground hover:bg-slate-200/50 dark:hover:bg-slate-800/50 transition-all flex items-center justify-center gap-2 rounded-xl border border-border disabled:opacity-50"
       >
         <svg 
           class="w-4 h-4 text-slate-500" 
@@ -202,9 +202,9 @@ onMounted(() => {
       <!-- Total Messages -->
       <div class="glass-panel p-5 rounded-2xl flex items-center justify-between">
         <div class="space-y-1">
-          <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Total Messages</span>
+          <span class="text-sm font-bold text-muted-foreground uppercase tracking-wider">Total Messages</span>
           <h3 class="text-2xl font-extrabold text-foreground font-mono">{{ stats.totalMessages.toLocaleString() }}</h3>
-          <div class="text-[10px] text-emerald-500 dark:text-emerald-400 flex items-center gap-1 font-semibold">
+          <div class="text-xs text-emerald-500 dark:text-emerald-400 flex items-center gap-1 font-semibold">
             <span>↑ Inbound: {{ stats.totalIncoming.toLocaleString() }}</span>
           </div>
         </div>
@@ -218,9 +218,9 @@ onMounted(() => {
       <!-- Delivery Success Rate -->
       <div class="glass-panel p-5 rounded-2xl flex items-center justify-between">
         <div class="space-y-1">
-          <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Delivery Rate</span>
+          <span class="text-sm font-bold text-muted-foreground uppercase tracking-wider">Delivery Rate</span>
           <h3 class="text-2xl font-extrabold text-emerald-500 dark:text-emerald-400 font-mono">{{ deliveryRate }}%</h3>
-          <div class="text-[10px] text-muted-foreground flex items-center gap-1">
+          <div class="text-xs text-muted-foreground flex items-center gap-1">
             <span>Sent: {{ stats.totalOutgoing.toLocaleString() }}</span>
           </div>
         </div>
@@ -234,9 +234,9 @@ onMounted(() => {
       <!-- Avg Response Time -->
       <div class="glass-panel p-5 rounded-2xl flex items-center justify-between">
         <div class="space-y-1">
-          <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Avg Response</span>
+          <span class="text-sm font-bold text-muted-foreground uppercase tracking-wider">Avg Response</span>
           <h3 class="text-2xl font-extrabold text-foreground font-mono">{{ performanceStats.avgResponseTime }}</h3>
-          <div class="text-[10px] text-muted-foreground flex items-center gap-1">
+          <div class="text-xs text-muted-foreground flex items-center gap-1">
             <span>SLA target: &lt; 15m</span>
           </div>
         </div>
@@ -250,9 +250,9 @@ onMounted(() => {
       <!-- Active Open Tickets -->
       <div class="glass-panel p-5 rounded-2xl flex items-center justify-between">
         <div class="space-y-1">
-          <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Open Tickets</span>
+          <span class="text-sm font-bold text-muted-foreground uppercase tracking-wider">Open Tickets</span>
           <h3 class="text-2xl font-extrabold text-rose-500 dark:text-rose-400 font-mono">{{ ticketStats.openTickets + ticketStats.pendingTickets }}</h3>
-          <div class="text-[10px] text-rose-500 flex items-center gap-1 font-semibold">
+          <div class="text-xs text-rose-500 flex items-center gap-1 font-semibold">
             <span>Urgent priority: {{ ticketStats.urgentTickets }}</span>
           </div>
         </div>
@@ -271,20 +271,20 @@ onMounted(() => {
       <!-- Message Trend (7 Days Daily Bar Chart) -->
       <div class="glass-panel p-6 rounded-2xl lg:col-span-2 space-y-6 flex flex-col justify-between min-h-[360px]">
         <div>
-          <h3 class="text-sm font-bold text-foreground flex items-center gap-2">
+          <h3 class="text-base font-bold text-foreground flex items-center gap-2">
             <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10a2 2 0 01-2 2h-2a2 2 0 01-2-2zm9 0v-3a2 2 0 00-2-2h-2a2 2 0 00-2 2v3a2 2 0 002 2h2a2 2 0 002-2z" />
             </svg>
             <span>Message Trend (Last 7 Days)</span>
           </h3>
-          <p class="text-[10px] text-muted-foreground mt-0.5">Daily breakdown of outgoing messages, replies, and channel failures.</p>
+          <p class="text-xs text-muted-foreground mt-0.5">Daily breakdown of outgoing messages, replies, and channel failures.</p>
         </div>
 
         <!-- Simulated Bar Chart -->
         <div class="flex items-end justify-between h-48 px-4 border-b border-border/50 pb-2">
           <div v-for="day in weeklyStats" :key="day.date" class="flex flex-col items-center flex-1 group relative cursor-pointer">
             <!-- Tooltip -->
-            <div class="absolute bottom-full mb-2 bg-slate-900 text-white dark:bg-slate-950 px-2 py-1 rounded-lg text-[10px] font-mono shadow-xl opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none text-left whitespace-nowrap min-w-24 border border-slate-800">
+            <div class="absolute bottom-full mb-2 bg-slate-900 text-white dark:bg-slate-950 px-2 py-1 rounded-lg text-xs font-mono shadow-xl opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none text-left whitespace-nowrap min-w-24 border border-slate-800">
               <div class="font-bold text-slate-300 mb-0.5">{{ day.date }}</div>
               <div class="flex justify-between gap-4"><span>Outgoing:</span> <span class="font-bold text-indigo-400">{{ day.outgoing }}</span></div>
               <div class="flex justify-between gap-4"><span>Incoming:</span> <span class="font-bold text-emerald-400">{{ day.incoming }}</span></div>
@@ -305,12 +305,12 @@ onMounted(() => {
               ></div>
             </div>
             <!-- Date label -->
-            <span class="text-[10px] text-muted-foreground font-semibold mt-2">{{ day.date }}</span>
+            <span class="text-xs text-muted-foreground font-semibold mt-2">{{ day.date }}</span>
           </div>
         </div>
 
         <!-- Legend -->
-        <div class="flex justify-end gap-6 text-[10px] text-muted-foreground font-medium px-4">
+        <div class="flex justify-end gap-6 text-xs text-muted-foreground font-medium px-4">
           <div class="flex items-center gap-1.5">
             <span class="w-2.5 h-2.5 bg-primary rounded-sm"></span>
             <span>Outgoing Traffic</span>
@@ -326,51 +326,51 @@ onMounted(() => {
       <!-- Operational Snapshot -->
       <div class="glass-panel p-6 rounded-2xl flex flex-col justify-between gap-4">
         <div>
-          <h3 class="text-sm font-bold text-foreground flex items-center gap-2">
+          <h3 class="text-base font-bold text-foreground flex items-center gap-2">
             <svg class="w-4 h-4 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24">
               <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5H7a2 2 0 00-2 2v12a2 2 0 002 2h10a2 2 0 002-2V7a2 2 0 00-2-2h-2M9 5a2 2 0 002 2h2a2 2 0 002-2M9 5a2 2 0 012-2h2a2 2 0 012 2" />
             </svg>
             <span>Operational Snapshot</span>
           </h3>
-          <p class="text-[10px] text-muted-foreground mt-0.5">Core performance indicators and active system blocks.</p>
+          <p class="text-xs text-muted-foreground mt-0.5">Core performance indicators and active system blocks.</p>
         </div>
 
         <div class="space-y-4">
           
           <!-- Message Delivery Progress -->
           <div class="p-3 bg-slate-100/50 dark:bg-slate-950/30 border border-border/40 rounded-xl space-y-1.5">
-            <div class="flex justify-between text-[10px] text-foreground font-semibold">
+            <div class="flex justify-between text-xs text-foreground font-semibold">
               <span>Message Delivery</span>
               <span class="text-emerald-500 font-mono">{{ deliveryRate }}%</span>
             </div>
             <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
               <div class="bg-emerald-500 h-full rounded-full transition-all duration-500" :style="{ width: `${deliveryRate}%` }"></div>
             </div>
-            <p class="text-[9px] text-muted-foreground">Only {{ stats.totalFailed }} outbound deliveries failed this month.</p>
+            <p class="text-xs text-muted-foreground">Only {{ stats.totalFailed }} outbound deliveries failed this month.</p>
           </div>
 
           <!-- Bot Automation rate -->
           <div class="p-3 bg-slate-100/50 dark:bg-slate-950/30 border border-border/40 rounded-xl space-y-1.5">
-            <div class="flex justify-between text-[10px] text-foreground font-semibold">
+            <div class="flex justify-between text-xs text-foreground font-semibold">
               <span>Bot Auto-Resolution</span>
               <span class="text-primary font-mono">{{ botSummary.completionRate }}%</span>
             </div>
             <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
               <div class="bg-primary h-full rounded-full transition-all duration-500" :style="{ width: `${botSummary.completionRate}%` }"></div>
             </div>
-            <p class="text-[9px] text-muted-foreground">{{ botSummary.botSessions.completed }} queries completely resolved by automation.</p>
+            <p class="text-xs text-muted-foreground">{{ botSummary.botSessions.completed }} queries completely resolved by automation.</p>
           </div>
 
           <!-- AI Token Quota -->
           <div class="p-3 bg-slate-100/50 dark:bg-slate-950/30 border border-border/40 rounded-xl space-y-1.5">
-            <div class="flex justify-between text-[10px] text-foreground font-semibold">
+            <div class="flex justify-between text-xs text-foreground font-semibold">
               <span>LLM Token Usage</span>
               <span class="text-amber-500 font-mono">{{ botSummary.ai.usagePercent }}%</span>
             </div>
             <div class="w-full bg-slate-200 dark:bg-slate-800 h-1.5 rounded-full overflow-hidden">
               <div class="bg-amber-500 h-full rounded-full transition-all duration-500" :style="{ width: `${botSummary.ai.usagePercent}%` }"></div>
             </div>
-            <p class="text-[9px] text-muted-foreground">{{ botSummary.ai.tokensUsed.toLocaleString() }} / {{ botSummary.ai.tokenQuota.toLocaleString() }} tokens consumed.</p>
+            <p class="text-xs text-muted-foreground">{{ botSummary.ai.tokensUsed.toLocaleString() }} / {{ botSummary.ai.tokenQuota.toLocaleString() }} tokens consumed.</p>
           </div>
 
         </div>
@@ -384,8 +384,8 @@ onMounted(() => {
       <!-- Ticket Overview Donut Card -->
       <div class="glass-panel p-6 rounded-2xl space-y-4 flex flex-col justify-between">
         <div>
-          <h4 class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Ticket Lifecycle</h4>
-          <p class="text-[10px] text-muted-foreground mt-0.5">Current distribution of customer support queue.</p>
+          <h4 class="text-sm font-bold text-muted-foreground uppercase tracking-wider">Ticket Lifecycle</h4>
+          <p class="text-xs text-muted-foreground mt-0.5">Current distribution of customer support queue.</p>
         </div>
 
         <!-- Simulated Donut Chart -->
@@ -404,11 +404,11 @@ onMounted(() => {
           </svg>
           <div class="absolute flex flex-col items-center">
             <span class="text-xl font-extrabold text-foreground font-mono">{{ ticketStats.totalTickets }}</span>
-            <span class="text-[9px] text-muted-foreground uppercase font-bold tracking-wider">Tickets</span>
+            <span class="text-xs text-muted-foreground uppercase font-bold tracking-wider">Tickets</span>
           </div>
         </div>
 
-        <div class="grid grid-cols-2 gap-2 text-[10px] font-semibold text-left">
+        <div class="grid grid-cols-2 gap-2 text-xs font-semibold text-left">
           <div class="flex items-center gap-1.5 text-sky-500"><span class="w-2 h-2 rounded-full bg-sky-500"></span> <span>Open: {{ ticketStats.openTickets }}</span></div>
           <div class="flex items-center gap-1.5 text-amber-500"><span class="w-2 h-2 rounded-full bg-amber-500"></span> <span>Pending: {{ ticketStats.pendingTickets }}</span></div>
           <div class="flex items-center gap-1.5 text-emerald-500"><span class="w-2 h-2 rounded-full bg-emerald-500"></span> <span>Resolved: {{ ticketStats.resolvedTickets }}</span></div>
@@ -419,20 +419,20 @@ onMounted(() => {
       <!-- Bot & AI Sessions Card -->
       <div class="glass-panel p-6 rounded-2xl space-y-4 flex flex-col justify-between">
         <div>
-          <h4 class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Bot & AI Sessions</h4>
-          <p class="text-[10px] text-muted-foreground mt-0.5">Automation coverage and handoff ratios.</p>
+          <h4 class="text-sm font-bold text-muted-foreground uppercase tracking-wider">Bot & AI Sessions</h4>
+          <p class="text-xs text-muted-foreground mt-0.5">Automation coverage and handoff ratios.</p>
         </div>
 
         <div class="space-y-3">
           <!-- Total Sessions -->
-          <div class="flex justify-between items-center text-xs border-b border-border/40 pb-2">
+          <div class="flex justify-between items-center text-sm border-b border-border/40 pb-2">
             <span class="text-muted-foreground font-medium">Total Bot Sessions</span>
             <span class="font-bold text-foreground font-mono">{{ botSummary.botSessions.total.toLocaleString() }}</span>
           </div>
 
           <!-- Completed vs Handoff -->
           <div class="space-y-1.5">
-            <div class="flex justify-between text-[10px] font-semibold">
+            <div class="flex justify-between text-xs font-semibold">
               <span class="text-emerald-500">Auto Completed</span>
               <span class="text-amber-500">Handoff to Agent</span>
             </div>
@@ -441,7 +441,7 @@ onMounted(() => {
               <div class="bg-emerald-500 h-full rounded-l-full" :style="{ width: `${botSummary.completionRate}%` }"></div>
               <div class="bg-amber-500 h-full rounded-r-full" :style="{ width: `${botSummary.handoffRate}%` }"></div>
             </div>
-            <div class="flex justify-between text-[9px] text-muted-foreground">
+            <div class="flex justify-between text-xs text-muted-foreground">
               <span>{{ botSummary.botSessions.completed }} resolved ({{ botSummary.completionRate }}%)</span>
               <span>{{ botSummary.botSessions.handoff }} handoffs ({{ botSummary.handoffRate }}%)</span>
             </div>
@@ -450,8 +450,8 @@ onMounted(() => {
 
         <div class="p-3 bg-primary/5 border border-primary/20 rounded-xl flex items-center justify-between gap-3">
           <div class="space-y-0.5">
-            <span class="text-[10px] text-primary font-extrabold uppercase tracking-wider">Conversations</span>
-            <p class="text-xs text-foreground font-semibold font-mono">{{ botSummary.ai.conversations }} active contexts</p>
+            <span class="text-xs text-primary font-extrabold uppercase tracking-wider">Conversations</span>
+            <p class="text-sm text-foreground font-semibold font-mono">{{ botSummary.ai.conversations }} active contexts</p>
           </div>
           <svg class="w-6 h-6 text-primary/40 flex-shrink-0 animate-pulse" fill="none" stroke="currentColor" viewBox="0 0 24 24">
             <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z" />
@@ -462,37 +462,37 @@ onMounted(() => {
       <!-- Agent Performance Stats Card -->
       <div class="glass-panel p-6 rounded-2xl space-y-4 flex flex-col justify-between">
         <div>
-          <h4 class="text-xs font-bold text-muted-foreground uppercase tracking-wider">Agent Performance</h4>
-          <p class="text-[10px] text-muted-foreground mt-0.5">Customer satisfaction and active agent logs.</p>
+          <h4 class="text-sm font-bold text-muted-foreground uppercase tracking-wider">Agent Performance</h4>
+          <p class="text-xs text-muted-foreground mt-0.5">Customer satisfaction and active agent logs.</p>
         </div>
 
         <div class="grid grid-cols-2 gap-4">
           <!-- Satisfaction Rate -->
           <div class="p-3 bg-emerald-500/5 border border-emerald-500/10 rounded-xl text-left space-y-1">
             <h5 class="text-lg font-bold text-emerald-500 font-mono">{{ performanceStats.satisfactionRate }}%</h5>
-            <p class="text-[9px] text-muted-foreground font-semibold uppercase tracking-wider">Satisfaction</p>
+            <p class="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Satisfaction</p>
           </div>
 
           <!-- Resolution Rate -->
           <div class="p-3 bg-indigo-500/5 border border-indigo-500/10 rounded-xl text-left space-y-1">
             <h5 class="text-lg font-bold text-primary font-mono">{{ performanceStats.resolutionRate }}%</h5>
-            <p class="text-[9px] text-muted-foreground font-semibold uppercase tracking-wider">Resolution</p>
+            <p class="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Resolution</p>
           </div>
 
           <!-- Avg Response -->
           <div class="p-3 bg-amber-500/5 border border-amber-500/10 rounded-xl text-left space-y-1">
             <h5 class="text-lg font-bold text-amber-500 font-mono">{{ performanceStats.avgResponseTime }}</h5>
-            <p class="text-[9px] text-muted-foreground font-semibold uppercase tracking-wider">Response time</p>
+            <p class="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Response time</p>
           </div>
 
           <!-- Active Agents -->
           <div class="p-3 bg-sky-500/5 border border-sky-500/10 rounded-xl text-left space-y-1">
             <h5 class="text-lg font-bold text-sky-500 font-mono">{{ performanceStats.activeUsers }}</h5>
-            <p class="text-[9px] text-muted-foreground font-semibold uppercase tracking-wider">Active Agents</p>
+            <p class="text-xs text-muted-foreground font-semibold uppercase tracking-wider">Active Agents</p>
           </div>
         </div>
 
-        <div class="flex items-center justify-between text-[10px] text-muted-foreground font-medium border-t border-border/40 pt-2.5">
+        <div class="flex items-center justify-between text-xs text-muted-foreground font-medium border-t border-border/40 pt-2.5">
           <span>Active HSM Templates:</span>
           <span class="font-bold text-foreground">{{ templateStats.activeTemplates }} approved templates</span>
         </div>

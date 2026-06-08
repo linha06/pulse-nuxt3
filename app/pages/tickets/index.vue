@@ -16,11 +16,11 @@ const tickets = ref([
           <svg class="w-5 h-5 text-primary" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2zm0 0V9a2 2 0 012-2h2a2 2 0 012 2v10a2 2 0 01-2 2h-2a2 2 0 01-2-2zm9 0v-3a2 2 0 00-2-2h-2a2 2 0 00-2 2v3a2 2 0 002 2h2a2 2 0 002-2z" /></svg>
           Ticketing Dashboard
         </h2>
-        <p class="text-xs text-muted-foreground">Monitor and manage customer support resolution ticket queues.</p>
+        <p class="text-sm text-muted-foreground">Monitor and manage customer support resolution ticket queues.</p>
       </div>
       <NuxtLink 
         to="/tickets/config"
-        class="px-4 py-2 bg-muted/40 hover:bg-muted/60 dark:bg-slate-900 border border-border text-foreground hover:text-foreground text-xs font-semibold rounded-xl transition-all"
+        class="px-4 py-2 bg-muted/40 hover:bg-muted/60 dark:bg-slate-900 border border-border text-foreground hover:text-foreground text-sm font-semibold rounded-xl transition-all"
       >
         Ticket Configuration
       </NuxtLink>
@@ -29,29 +29,29 @@ const tickets = ref([
     <!-- Stats summary row -->
     <div class="grid grid-cols-1 md:grid-cols-4 gap-4">
       <div class="glass-panel p-4 rounded-xl text-center">
-        <span class="text-[10px] text-muted-foreground block">Total Tickets</span>
+        <span class="text-xs text-muted-foreground block">Total Tickets</span>
         <span class="text-xl font-bold text-foreground font-mono">1,240</span>
       </div>
       <div class="glass-panel p-4 rounded-xl text-center">
-        <span class="text-[10px] text-muted-foreground block">Open Tickets</span>
+        <span class="text-xs text-muted-foreground block">Open Tickets</span>
         <span class="text-xl font-bold text-amber-500 dark:text-amber-400 font-mono">42</span>
       </div>
       <div class="glass-panel p-4 rounded-xl text-center">
-        <span class="text-[10px] text-muted-foreground block">In Progress</span>
+        <span class="text-xs text-muted-foreground block">In Progress</span>
         <span class="text-xl font-bold text-blue-500 dark:text-blue-400 font-mono">15</span>
       </div>
       <div class="glass-panel p-4 rounded-xl text-center">
-        <span class="text-[10px] text-muted-foreground block">Resolved</span>
+        <span class="text-xs text-muted-foreground block">Resolved</span>
         <span class="text-xl font-bold text-emerald-500 dark:text-emerald-400 font-mono">1,183</span>
       </div>
     </div>
 
     <!-- Active Tickets table -->
     <div class="glass-panel p-6 rounded-2xl space-y-4">
-      <h3 class="text-sm font-bold text-foreground">Active Ticket Queue</h3>
+      <h3 class="text-base font-bold text-foreground">Active Ticket Queue</h3>
 
       <div class="overflow-x-auto">
-        <table class="w-full text-left text-xs border-collapse">
+        <table class="w-full text-left text-sm border-collapse">
           <thead>
             <tr class="border-b border-border text-muted-foreground">
               <th class="pb-3 font-semibold">Ticket ID</th>
@@ -73,7 +73,7 @@ const tickets = ref([
               <td class="py-3 font-semibold text-foreground">{{ t.subject }}</td>
               <td class="py-3 text-muted-foreground">{{ t.category }}</td>
               <td class="py-3">
-                <span class="px-2 py-0.5 rounded text-[10px] font-semibold border uppercase"
+                <span class="px-2 py-0.5 rounded text-xs font-semibold border uppercase"
                   :class="[
                     t.priority === 'High' ? 'bg-rose-500/10 text-rose-600 dark:text-rose-400 border-rose-500/20' :
                     t.priority === 'Medium' ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20' :
@@ -84,7 +84,7 @@ const tickets = ref([
                 </span>
               </td>
               <td class="py-3">
-                <span class="px-2 py-0.5 rounded text-[10px] font-semibold border uppercase"
+                <span class="px-2 py-0.5 rounded text-xs font-semibold border uppercase"
                   :class="[
                     t.status === 'Resolved' ? 'bg-emerald-500/10 text-emerald-600 dark:text-emerald-400 border-emerald-500/20' :
                     t.status === 'In Progress' ? 'bg-amber-500/10 text-amber-600 dark:text-amber-400 border-amber-500/20' :

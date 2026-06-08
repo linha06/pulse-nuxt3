@@ -186,19 +186,19 @@ onMounted(() => {
       <div>
         <h2 class="text-xl font-extrabold tracking-tight text-foreground flex items-center gap-2">
           Broadcast Detail
-          <span v-if="broadcast" class="px-2 py-0.5 text-[9px] font-bold rounded-md border uppercase" :class="getStatusBadgeClass(broadcast.status)">
+          <span v-if="broadcast" class="px-2 py-0.5 text-xs font-bold rounded-md border uppercase" :class="getStatusBadgeClass(broadcast.status)">
             {{ broadcast.status }}
           </span>
         </h2>
-        <p class="text-xs text-muted-foreground">Detailed overview and real-time statistics of your broadcast campaign.</p>
+        <p class="text-sm text-muted-foreground">Detailed overview and real-time statistics of your broadcast campaign.</p>
       </div>
     </div>
 
-    <div v-if="isLoading" class="p-12 text-center text-xs text-muted-foreground glass-panel rounded-2xl">
+    <div v-if="isLoading" class="p-12 text-center text-sm text-muted-foreground glass-panel rounded-2xl">
       Loading broadcast details...
     </div>
 
-    <div v-else-if="error || !broadcast" class="p-12 text-center text-xs text-rose-500 glass-panel rounded-2xl border border-rose-500/10 bg-rose-500/5">
+    <div v-else-if="error || !broadcast" class="p-12 text-center text-sm text-rose-500 glass-panel rounded-2xl border border-rose-500/10 bg-rose-500/5">
       {{ error || 'Broadcast not found.' }}
     </div>
 
@@ -208,16 +208,16 @@ onMounted(() => {
         
         <!-- Broadcast Tracker -->
         <div class="glass-panel p-6 rounded-2xl">
-          <h3 class="text-sm font-bold text-foreground mb-4">Broadcast Tracker</h3>
+          <h3 class="text-base font-bold text-foreground mb-4">Broadcast Tracker</h3>
           
           <div class="grid grid-cols-1 md:grid-cols-3 gap-6 items-center border-b border-border/60 pb-6">
             <!-- Queue Stat -->
             <div class="text-center md:border-r border-border/40 py-2">
-              <span class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">In Queue</span>
+              <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider block">In Queue</span>
               <span class="text-3xl font-extrabold text-foreground tracking-tight block mt-1">
                 {{ broadcast.statistics.pending.toLocaleString() }}
               </span>
-              <span class="text-[9px] text-muted-foreground block mt-1">contacts waiting</span>
+              <span class="text-xs text-muted-foreground block mt-1">contacts waiting</span>
             </div>
 
             <!-- Radial/Circular Chart -->
@@ -230,38 +230,38 @@ onMounted(() => {
                 </svg>
                 <div class="absolute text-center">
                   <span class="text-lg font-black text-foreground">{{ successRate }}%</span>
-                  <span class="text-[8px] text-muted-foreground block font-bold uppercase tracking-wider">Success</span>
+                  <span class="text-xs text-muted-foreground block font-bold uppercase tracking-wider">Success</span>
                 </div>
               </div>
             </div>
 
             <!-- Success Rate Summary -->
             <div class="text-center py-2">
-              <span class="text-[10px] font-bold text-muted-foreground uppercase tracking-wider block">Sent Status</span>
+              <span class="text-xs font-bold text-muted-foreground uppercase tracking-wider block">Sent Status</span>
               <span class="text-3xl font-extrabold text-emerald-500 tracking-tight block mt-1">
                 {{ broadcast.statistics.success.toLocaleString() }}
               </span>
-              <span class="text-[9px] text-muted-foreground block mt-1">out of {{ totalAudience.toLocaleString() }} delivered</span>
+              <span class="text-xs text-muted-foreground block mt-1">out of {{ totalAudience.toLocaleString() }} delivered</span>
             </div>
           </div>
 
           <!-- Send Delivery Details -->
           <div class="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center mt-6">
             <div>
-              <span class="text-[9px] font-bold text-muted-foreground uppercase">Target</span>
+              <span class="text-xs font-bold text-muted-foreground uppercase">Target</span>
               <p class="text-lg font-black text-foreground mt-0.5">{{ totalAudience.toLocaleString() }}</p>
             </div>
             <div>
-              <span class="text-[9px] font-bold text-blue-500 uppercase">Sent</span>
+              <span class="text-xs font-bold text-blue-500 uppercase">Sent</span>
               <p class="text-lg font-black text-blue-500 mt-0.5">{{ (broadcast.statistics.success + broadcast.statistics.failed).toLocaleString() }}</p>
             </div>
             <div>
-              <span class="text-[9px] font-bold text-emerald-500 uppercase">Delivered</span>
+              <span class="text-xs font-bold text-emerald-500 uppercase">Delivered</span>
               <p class="text-lg font-black text-emerald-500 mt-0.5">{{ broadcast.statistics.delivered.toLocaleString() }}</p>
-              <span class="text-[8px] text-muted-foreground font-semibold">({{ deliveryRate }}% of sent)</span>
+              <span class="text-xs text-muted-foreground font-semibold">({{ deliveryRate }}% of sent)</span>
             </div>
             <div>
-              <span class="text-[9px] font-bold text-rose-500 uppercase">Failed</span>
+              <span class="text-xs font-bold text-rose-500 uppercase">Failed</span>
               <p class="text-lg font-black text-rose-500 mt-0.5">{{ broadcast.statistics.failed.toLocaleString() }}</p>
             </div>
           </div>
@@ -269,10 +269,10 @@ onMounted(() => {
 
         <!-- Broadcast Detail Table -->
         <div class="glass-panel p-6 rounded-2xl">
-          <h3 class="text-sm font-bold text-foreground mb-4">Broadcast Detail</h3>
+          <h3 class="text-base font-bold text-foreground mb-4">Broadcast Detail</h3>
           
           <div class="border border-border/40 rounded-xl overflow-hidden">
-            <table class="w-full text-left text-xs border-collapse">
+            <table class="w-full text-left text-sm border-collapse">
               <tbody class="divide-y divide-border/30 text-foreground">
                 <tr class="hover:bg-muted/5">
                   <td class="px-4 py-3 font-semibold text-muted-foreground w-1/3">WABA Account</td>
@@ -289,7 +289,7 @@ onMounted(() => {
                 <tr class="hover:bg-muted/5">
                   <td class="px-4 py-3 font-semibold text-muted-foreground">Campaign Name</td>
                   <td class="px-4 py-3">
-                    <span class="px-2 py-0.5 text-[9px] font-bold rounded-md bg-primary/10 text-primary border border-primary/20">
+                    <span class="px-2 py-0.5 text-xs font-bold rounded-md bg-primary/10 text-primary border border-primary/20">
                       {{ broadcast.campaign.name }}
                     </span>
                   </td>
@@ -333,8 +333,8 @@ onMounted(() => {
             <div class="bg-[#075e54] text-white p-3 pt-4 flex items-center gap-2">
               <div class="w-7 h-7 rounded-full bg-emerald-700/50 flex items-center justify-center font-bold text-xs">P</div>
               <div>
-                <h4 class="text-[11px] font-bold leading-tight">{{ broadcast.waba.verifiedName }}</h4>
-                <p class="text-[8px] text-emerald-250 leading-none">Official Account</p>
+                <h4 class="text-xs font-bold leading-tight">{{ broadcast.waba.verifiedName }}</h4>
+                <p class="text-xs text-emerald-250 leading-none">Official Account</p>
               </div>
             </div>
 
@@ -344,23 +344,23 @@ onMounted(() => {
                 
                 <!-- Image Header Mock -->
                 <div class="p-2 border-b border-slate-100 bg-slate-50 text-center">
-                  <span class="w-full h-20 bg-slate-200 rounded flex items-center justify-center text-[9px] text-muted-foreground font-semibold">
+                  <span class="w-full h-20 bg-slate-200 rounded flex items-center justify-center text-xs text-muted-foreground font-semibold">
                     📷 Marketing Banner
                   </span>
                 </div>
 
                 <!-- Body Text -->
-                <div class="p-2.5 text-[10px] leading-relaxed">
+                <div class="p-2.5 text-xs leading-relaxed">
                   <p>Hello <b>John Doe</b>! Enjoy our special promotion for this season. Get up to 50% discount on selected items. Use promo code <b>DISCOUNT50</b> at checkout.</p>
                 </div>
 
                 <!-- Footer Text -->
-                <div class="px-2.5 pb-2 text-[8px] text-slate-400">
+                <div class="px-2.5 pb-2 text-xs text-slate-400">
                   T&C Apply. Pulse Official.
                 </div>
 
                 <!-- CTA Button -->
-                <div class="border-t border-slate-100 bg-slate-50/50 hover:bg-slate-50 transition-colors p-2 text-center text-[9px] text-[#00a884] font-bold flex items-center justify-center gap-1">
+                <div class="border-t border-slate-100 bg-slate-50/50 hover:bg-slate-50 transition-colors p-2 text-center text-xs text-[#00a884] font-bold flex items-center justify-center gap-1">
                   <svg class="w-2.5 h-2.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2.5" d="M10 6H6a2 2 0 00-2 2v10a2 2 0 002 2h10a2 2 0 002-2v-4M14 4h6m0 0v6m0-6L10 14" /></svg>
                   Claim Discount
                 </div>

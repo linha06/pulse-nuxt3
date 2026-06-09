@@ -12,7 +12,7 @@ const handleLogout = async () => {
 const isSidebarCollapsed = ref(false)
 const agentStatus = ref('online') // online, away, offline
 const isStatusDropdownOpen = ref(false)
-const isDarkMode = ref(true)
+const isDarkMode = ref(false)
 
 const toggleSidebar = () => {
   isSidebarCollapsed.value = !isSidebarCollapsed.value
@@ -43,14 +43,14 @@ onMounted(() => {
     }
   })
 
-  // Theme setup
+  // Theme setup — default to light mode for first-time visitors
   const savedTheme = localStorage.getItem('theme')
-  if (savedTheme === 'light') {
-    isDarkMode.value = false
-    document.documentElement.classList.remove('dark')
-  } else {
+  if (savedTheme === 'dark') {
     isDarkMode.value = true
     document.documentElement.classList.add('dark')
+  } else {
+    isDarkMode.value = false
+    document.documentElement.classList.remove('dark')
   }
 })
 

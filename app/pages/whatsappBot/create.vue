@@ -37,7 +37,7 @@ const fetchWabaAccounts = async () => {
   } catch (err) {
     console.warn('Could not load WABA accounts', err)
     wabaAccounts.value = [
-      { _id: 'waba-1', verifiedName: 'Pulse Official WA' },
+      { _id: 'waba-1', verifiedName: 'Grahacom Official WA' },
       { _id: 'waba-2', verifiedName: 'CS Unofficial' }
     ]
   }

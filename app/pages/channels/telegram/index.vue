@@ -24,8 +24,8 @@ onMounted(async () => {
     channels.value = all.filter((ch: any) => (ch.channelType || ch.type) === 'telegram')
   } catch {
     channels.value = [
-      { _id: '1', name: 'Pulse Bot Telegram', username: 'pulse_support_bot', status: 'Active', createdAt: '2026-03-20' },
-      { _id: '2', name: 'Alerts Bot', username: 'pulse_alerts_bot', status: 'Active', createdAt: '2026-04-10' }
+      { _id: '1', name: 'Grahacom Bot Telegram', username: 'grahacom_support_bot', status: 'Active', createdAt: '2026-03-20' },
+      { _id: '2', name: 'Alerts Bot', username: 'grahacom_alerts_bot', status: 'Active', createdAt: '2026-04-10' }
     ]
   } finally {
     isLoading.value = false

@@ -12,11 +12,11 @@
         <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
           <div class="flex flex-col gap-1.5">
             <label class="text-xs font-semibold text-muted-foreground">Company Name</label>
-            <input type="text" value="Pulse Omnichannel Business" class="glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
+            <input type="text" value="Grahacom Omnichannels Business" class="glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
           <div class="flex flex-col gap-1.5">
             <label class="text-xs font-semibold text-muted-foreground">Business Email</label>
-            <input type="email" value="support@pulseomni.id" class="glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
+            <input type="email" value="support@grahacom.id" class="glass-input px-3 py-2 text-sm text-foreground bg-transparent" />
           </div>
         </div>
       </div>

@@ -72,9 +72,9 @@ const fetchChannels = async () => {
     console.warn(err)
     // Fallback mock data so page isn't empty
     channels.value = [
-      { _id: '1', name: 'Pulse Support WA', channelId: 'CH-001', channelType: 'whatsapp', type: 'whatsapp', registrationStatus: 'active_with_official', isVerifiedOTP: true, isRegistered: true, isActive: true, level: 1, createdAt: '2026-01-15' },
+      { _id: '1', name: 'Grahacom Support WA', channelId: 'CH-001', channelType: 'whatsapp', type: 'whatsapp', registrationStatus: 'active_with_official', isVerifiedOTP: true, isRegistered: true, isActive: true, level: 1, createdAt: '2026-01-15' },
       { _id: '2', name: 'CS Unofficial', channelId: 'CH-002', channelType: 'whatsapp', type: 'whatsapp', registrationStatus: 'active_without_official', isVerifiedOTP: false, isRegistered: false, isActive: true, level: 0, createdAt: '2026-02-10' },
-      { _id: '3', name: 'Pulse Bot Telegram', channelId: 'CH-003', channelType: 'telegram', type: 'telegram', registrationStatus: '', isVerifiedOTP: false, isRegistered: true, isActive: true, level: 0, createdAt: '2026-03-20' },
+      { _id: '3', name: 'Grahacom Bot Telegram', channelId: 'CH-003', channelType: 'telegram', type: 'telegram', registrationStatus: '', isVerifiedOTP: false, isRegistered: true, isActive: true, level: 0, createdAt: '2026-03-20' },
       { _id: '4', name: 'Support Email', channelId: 'CH-004', channelType: 'email', type: 'email', registrationStatus: '', isVerifiedOTP: false, isRegistered: true, isActive: false, level: 0, createdAt: '2026-04-05' },
     ]
   } finally {

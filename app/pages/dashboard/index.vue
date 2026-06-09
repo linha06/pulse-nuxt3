@@ -110,6 +110,29 @@ const isLoading = ref(false)
 const error = ref<string | null>(null)
 
 // Computed
+const maxMessages = computed(() => {
+  if (!weeklyStats.value || weeklyStats.value.length === 0) return 10
+  let max = 10
+  weeklyStats.value.forEach(day => {
+    if (day.outgoing > max) max = day.outgoing
+    if (day.incoming > max) max = day.incoming
+  })
+  return max
+})
+
+function formatDateLabel(dateStr: string) {
+  if (!dateStr) return ''
+  if (dateStr.match(/^\d{4}-\d{2}-\d{2}$/)) {
+    const parts = dateStr.split('-')
+    const months = ['Jan', 'Feb', 'Mar', 'Apr', 'May', 'Jun', 'Jul', 'Aug', 'Sep', 'Oct', 'Nov', 'Dec']
+    const monthIdx = parseInt(parts[1], 10) - 1
+    if (monthIdx >= 0 && monthIdx < 12) {
+      return `${months[monthIdx]} ${parts[2]}`
+    }
+  }
+  return dateStr
+}
+
 const deliveryRate = computed(() => {
   const total = stats.value.totalOutgoing
   const failed = stats.value.totalFailed
@@ -137,7 +160,8 @@ const fetchDashboardData = async () => {
       stats.value = resCards.value.data.data
     }
     if (resWeekly.status === 'fulfilled' && resWeekly.value.data?.data) {
-      weeklyStats.value = resWeekly.value.data.data
+      const allData = resWeekly.value.data.data
+      weeklyStats.value = Array.isArray(allData) ? allData.slice(-7) : []
     }
     if (resTickets.status === 'fulfilled' && resTickets.value.data?.data) {
       ticketStats.value = resTickets.value.data.data
@@ -280,12 +304,11 @@ onMounted(() => {
           <p class="text-xs text-muted-foreground mt-0.5">Daily breakdown of outgoing messages, replies, and channel failures.</p>
         </div>
 
-        <!-- Simulated Bar Chart -->
         <div class="flex items-end justify-between h-48 px-4 border-b border-border/50 pb-2">
           <div v-for="day in weeklyStats" :key="day.date" class="flex flex-col items-center flex-1 group relative cursor-pointer">
             <!-- Tooltip -->
             <div class="absolute bottom-full mb-2 bg-slate-900 text-white dark:bg-slate-950 px-2 py-1 rounded-lg text-xs font-mono shadow-xl opacity-0 group-hover:opacity-100 transition-opacity z-50 pointer-events-none text-left whitespace-nowrap min-w-24 border border-slate-800">
-              <div class="font-bold text-slate-300 mb-0.5">{{ day.date }}</div>
+              <div class="font-bold text-slate-300 mb-0.5">{{ formatDateLabel(day.date) }}</div>
               <div class="flex justify-between gap-4"><span>Outgoing:</span> <span class="font-bold text-indigo-400">{{ day.outgoing }}</span></div>
               <div class="flex justify-between gap-4"><span>Incoming:</span> <span class="font-bold text-emerald-400">{{ day.incoming }}</span></div>
               <div class="flex justify-between gap-4"><span>Failed:</span> <span class="font-bold text-rose-400">{{ day.failed }}</span></div>
@@ -296,16 +319,16 @@ onMounted(() => {
               <!-- Outgoing Bar -->
               <div 
                 class="bg-primary/70 group-hover:bg-primary rounded-t-sm transition-all"
-                :style="{ height: `${(day.outgoing / 1500) * 100}%` }"
+                :style="{ height: `${(day.outgoing / maxMessages) * 100}%` }"
               ></div>
               <!-- Incoming Bar -->
               <div 
                 class="bg-emerald-500/60 group-hover:bg-emerald-500 rounded-t-sm transition-all"
-                :style="{ height: `${(day.incoming / 1500) * 100}%` }"
+                :style="{ height: `${(day.incoming / maxMessages) * 100}%` }"
               ></div>
             </div>
             <!-- Date label -->
-            <span class="text-xs text-muted-foreground font-semibold mt-2">{{ day.date }}</span>
+            <span class="text-xs text-muted-foreground font-semibold mt-2">{{ formatDateLabel(day.date) }}</span>
           </div>
         </div>
 

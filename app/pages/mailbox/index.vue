@@ -12,7 +12,7 @@ const emailBody = ref('')
 const emails = ref([
   { id: '1', folder: 'inbox', from: 'Foreign Client Co.', subject: 'WABA Omnichannel Integration Update', preview: 'Hello team, we need the Meta API key data to proceed...', date: '11:00 PM', body: 'Hello team,\nWe need the Meta API key data to proceed with the validation of our new WABA phone numbers in the dashboard. Please send it before business hours end.\n\nBest regards,\nJohn - Foreign Client Co.' },
   { id: '2', folder: 'inbox', from: 'Lazada Seller Center', subject: 'New Order Notification #10294', preview: 'New order received with ID #10294. Product details: Plain Shirt...', date: '6:45 PM', body: 'New order received with ID #10294.\nProduct details: Plain Black Shirt XL (1x)\nPlease process this order before the shipping deadline.' },
-  { id: '3', folder: 'sent', from: 'Pulse Support', subject: 'Resolved Ticket #TKT-1029', preview: 'Your ticket with subject Telegram API Token Issue has been...', date: 'Yesterday', body: 'Hello Budi,\nYour ticket with subject Telegram API Token Issue has been resolved by our support team. Please verify and confirm.\n\nThank you.' }
+  { id: '3', folder: 'sent', from: 'Grahacom Support', subject: 'Resolved Ticket #TKT-1029', preview: 'Your ticket with subject Telegram API Token Issue has been...', date: 'Yesterday', body: 'Hello Budi,\nYour ticket with subject Telegram API Token Issue has been resolved by our support team. Please verify and confirm.\n\nThank you.' }
 ])
 
 const handleSendEmail = () => {
@@ -24,7 +24,7 @@ const handleSendEmail = () => {
   emails.value.unshift({
     id: String(emails.value.length + 1),
     folder: 'sent',
-    from: 'You (Pulse Support)',
+    from: 'You (Grahacom Support)',
     subject: emailSubject.value,
     preview: emailBody.value.substring(0, 50) + '...',
     date: 'Just Now',
@@ -86,7 +86,7 @@ const handleSendEmail = () => {
       :class="[isComposing || selectedEmail ? 'hidden md:flex' : 'flex']"
     >
       <div class="p-4 border-b border-border">
-        <h3 class="text-sm font-bold text-foreground uppercase tracking-wider capitalize">{{ currentFolder }}</h3>
+        <h3 class="text-sm font-bold text-foreground uppercase tracking-wider">{{ currentFolder }}</h3>
       </div>
       <div class="flex-1 overflow-y-auto divide-y divide-border/40">
         <div v-if="emails.filter(e => e.folder === currentFolder).length === 0" class="p-6 text-center text-sm text-muted-foreground">

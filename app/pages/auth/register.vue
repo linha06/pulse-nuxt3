@@ -66,10 +66,10 @@ const handleRegister = async () => {
       <!-- Brand Logo / Title -->
       <div class="flex flex-col items-center gap-2 text-center">
         <div class="w-12 h-12 rounded-2xl bg-gradient-to-tr from-primary to-indigo-400 flex items-center justify-center shadow-xl shadow-primary/30">
-          <span class="font-bold text-white text-xl">P</span>
+          <span class="font-bold text-white text-xl">G</span>
         </div>
         <h2 class="text-2xl font-extrabold tracking-tight text-foreground mt-2">Create Account</h2>
-        <p class="text-sm text-muted-foreground">Join Pulse Omnichannel today</p>
+        <p class="text-sm text-muted-foreground">Join Grahacom Omnichannels today</p>
       </div>
 
       <!-- Alerts -->

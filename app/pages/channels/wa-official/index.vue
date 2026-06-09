@@ -24,8 +24,8 @@ onMounted(async () => {
     channels.value = all.filter((ch: any) => ch.registrationStatus === 'active_with_official' || (ch.channelType || ch.type) === 'whatsapp')
   } catch {
     channels.value = [
-      { _id: '1', name: 'Pulse Support WA', channelId: 'CH-001', phone: '+62 812-3456-7890', verifiedName: 'Pulse Support', qualityRating: 'High', messagingLimit: '1,000/day', status: 'Active', registrationStatus: 'active_with_official', createdAt: '2026-01-15' },
-      { _id: '2', name: 'Sales Official WA', channelId: 'CH-005', phone: '+62 878-1234-5678', verifiedName: 'Pulse Sales', qualityRating: 'Medium', messagingLimit: '250/day', status: 'Active', registrationStatus: 'active_with_official', createdAt: '2026-03-01' },
+      { _id: '1', name: 'Grahacom Support WA', channelId: 'CH-001', phone: '+62 812-3456-7890', verifiedName: 'Grahacom Support', qualityRating: 'High', messagingLimit: '1,000/day', status: 'Active', registrationStatus: 'active_with_official', createdAt: '2026-01-15' },
+      { _id: '2', name: 'Sales Official WA', channelId: 'CH-005', phone: '+62 878-1234-5678', verifiedName: 'Grahacom Sales', qualityRating: 'Medium', messagingLimit: '250/day', status: 'Active', registrationStatus: 'active_with_official', createdAt: '2026-03-01' },
     ]
   } finally {
     isLoading.value = false

@@ -52,7 +52,7 @@ const fetchWabaAccounts = async () => {
       wabaAccounts.value = res.data?.data?.data || res.data?.data || []
     } catch {
       wabaAccounts.value = [
-        { _id: 'waba-1', channel: { name: 'Main WABA' }, verifiedName: 'Pulse Official', wabaPhone: '+6281234567890' }
+        { _id: 'waba-1', channel: { name: 'Main WABA' }, verifiedName: 'Grahacom Official', wabaPhone: '+6281234567890' }
       ]
     }
   }
@@ -142,7 +142,7 @@ const getPayloadMappings = () => {
   const varsCount = parameterMappings.value.length || 0
   for (let i = 1; i <= varsCount; i++) {
     const headerIdx = parameterMappings.value.findIndex(val => Number(val) === i)
-    mappings.push(headerIdx !== -1 ? previewHeaders.value[headerIdx] : '')
+    mappings.push(headerIdx !== -1 ? (previewHeaders.value[headerIdx] || '') : '')
   }
   return mappings
 }
@@ -482,10 +482,10 @@ onMounted(() => {
                 <!-- Phone header -->
                 <div class="bg-[#1f2c33] px-4 py-3 flex items-center gap-2 border-b border-slate-700/30">
                   <div class="w-7 h-7 rounded-full bg-emerald-500/20 flex items-center justify-center">
-                    <span class="text-sm font-bold text-emerald-400">P</span>
+                    <span class="text-sm font-bold text-emerald-400">G</span>
                   </div>
                   <div class="flex-1">
-                    <p class="text-xs font-bold text-white">Pulse Official</p>
+                    <p class="text-xs font-bold text-white">Grahacom Official</p>
                     <p class="text-xs text-emerald-400">online</p>
                   </div>
                 </div>

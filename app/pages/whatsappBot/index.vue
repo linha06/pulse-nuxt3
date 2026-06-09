@@ -12,7 +12,7 @@ const fetchBots = async () => {
   } catch (err) {
     console.warn('Could not load bots, fallback to mock.', err)
     bots.value = [
-      { _id: '1', name: 'Auto FAQ Responder', code: 'FAQ_RESPONDER', waba: { name: 'Pulse Official WA' }, isActive: true, runs: 2840 },
+      { _id: '1', name: 'Auto FAQ Responder', code: 'FAQ_RESPONDER', waba: { name: 'Grahacom Official WA' }, isActive: true, runs: 2840 },
       { _id: '2', name: 'Lead Gen Qualifier', code: 'LEAD_GEN', waba: { name: 'CS Unofficial' }, isActive: true, runs: 1245 }
     ]
   } finally {

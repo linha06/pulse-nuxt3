@@ -94,7 +94,7 @@ const fetchBroadcastDetail = async () => {
       createdAt: new Date(new Date(scheduledAt).getTime() - 3600000).toISOString(),
       waba: {
         _id: 'waba-1',
-        verifiedName: 'Pulse Official',
+        verifiedName: 'Grahacom Official',
         wabaPhone: '+6281234567890'
       },
       template: {
@@ -105,7 +105,7 @@ const fetchBroadcastDetail = async () => {
         bodyText: [
           { type: 'HEADER', format: 'IMAGE', text: '' },
           { type: 'BODY', text: 'Hello {{1}}! Enjoy our special promotion for this season. Get up to 50% discount on selected items. Use promo code {{2}} at checkout.' },
-          { type: 'FOOTER', text: 'T&C Apply. Pulse Official.' },
+          { type: 'FOOTER', text: 'T&C Apply. Grahacom Official.' },
           { type: 'BUTTONS', buttons: [{ text: 'Claim Discount', type: 'URL' }] }
         ]
       },
@@ -356,7 +356,7 @@ onMounted(() => {
 
                 <!-- Footer Text -->
                 <div class="px-2.5 pb-2 text-xs text-slate-400">
-                  T&C Apply. Pulse Official.
+                  T&C Apply. Grahacom Official.
                 </div>
 
                 <!-- CTA Button -->

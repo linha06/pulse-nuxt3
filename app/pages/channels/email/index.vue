@@ -24,8 +24,8 @@ onMounted(async () => {
     channels.value = all.filter((ch: any) => (ch.channelType || ch.type) === 'email')
   } catch {
     channels.value = [
-      { _id: '1', name: 'Support Email', email: 'support@pulse-omni.example.com', host: 'smtp.gmail.com', status: 'Active', createdAt: '2026-04-05' },
-      { _id: '2', name: 'Billing Email', email: 'billing@pulse-omni.example.com', host: 'smtp.gmail.com', status: 'Inactive', createdAt: '2026-05-12' }
+      { _id: '1', name: 'Support Email', email: 'support@grahacom.example.com', host: 'smtp.gmail.com', status: 'Active', createdAt: '2026-04-05' },
+      { _id: '2', name: 'Billing Email', email: 'billing@grahacom.example.com', host: 'smtp.gmail.com', status: 'Inactive', createdAt: '2026-05-12' }
     ]
   } finally {
     isLoading.value = false

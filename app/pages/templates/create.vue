@@ -19,7 +19,7 @@ const formData = reactive({
 })
 
 const wabaAccounts = ref([
-  { id: 'w1', name: 'Pulse Support WA' },
+  { id: 'w1', name: 'Grahacom Support WA' },
   { id: 'w2', name: 'Sales Official WA' }
 ])
 

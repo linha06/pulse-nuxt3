@@ -130,12 +130,12 @@ const menuGroups = [
         <div class="flex items-center gap-2 overflow-hidden" v-if="!isSidebarCollapsed">
           <!-- Premium Logo Mark -->
           <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-indigo-400 flex items-center justify-center shadow-lg shadow-primary/20 flex-shrink-0">
-            <span class="font-bold text-white text-base">P</span>
+            <span class="font-bold text-white text-base">G</span>
           </div>
-          <span class="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:via-slate-100 dark:to-slate-300 tracking-tight whitespace-nowrap">Pulse Omni</span>
+          <span class="font-bold text-lg bg-clip-text text-transparent bg-gradient-to-r from-slate-900 to-slate-700 dark:from-white dark:via-slate-100 dark:to-slate-300 tracking-tight whitespace-nowrap">Grahacom Omni</span>
         </div>
         <div class="w-8 h-8 rounded-lg bg-gradient-to-tr from-primary to-indigo-400 flex items-center justify-center shadow-lg shadow-primary/20 mx-auto" v-else>
-          <span class="font-bold text-white text-base">P</span>
+          <span class="font-bold text-white text-base">G</span>
         </div>
       </div>
 
